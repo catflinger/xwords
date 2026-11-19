@@ -5,7 +5,7 @@ import { UpdateCell } from 'src/app//modifiers/grid-modifiers/update-cell';
 import { GridCell } from 'src/app/model/puzzle-model/grid-cell';
 import { GridEditor, EditContext } from './grid-editor';
 import { Clear } from 'src/app//modifiers/puzzle-modifiers/clear';
-import { SelectCellsForEdit } from 'src/app//modifiers/grid-modifiers/select-cells-for-edit';
+import { HighlightCells } from 'src/app/modifiers/grid-modifiers/highlight-cells';
 import { MakeCellEditable } from 'src/app//modifiers/grid-modifiers/make-cell-editable';
 
 export class GridEntryEditor extends GridEditor {
@@ -21,7 +21,7 @@ export class GridEntryEditor extends GridEditor {
         let entry = puzzle.grid.getGridEntryForCell(entryCell.id);
 
         if (entry.length > 0) {
-            result.push(new SelectCellsForEdit(entry));
+            result.push(new HighlightCells(entry));
 
             if (entry[0].content && entry[0].content.trim().length > 0) {
                 result.push(new MakeCellEditable(entryCell.id));

@@ -106,6 +106,7 @@ import { ExportPuzzleComponent } from './ui/puzzle-editing/export-puzzle/export-
 import { ImportPuzzleComponent } from './ui/puzzle-editing/import-puzzle/import-puzzle.component';
 import { MycrosswordComponent } from './ui/puzzle-editing/mycrossword/mycrossword.component';
 import { ClueHintControlComponent } from './ui/puzzle-editing/clue-hint-control/clue-hint-control.component';
+import { GridLinesComponent } from './ui/puzzle-publishing/grid-lines/grid-lines.component';
 
 const quillGlobalConfig = {
     modules: {
@@ -239,6 +240,7 @@ const tracks: ReadonlyArray<NavTrack> = [
         ImportPuzzleComponent,
         MycrosswordComponent,
         ClueHintControlComponent,
+        GridLinesComponent,
     ],
     imports: [
         BrowserModule,

@@ -51,9 +51,10 @@ export class PublishOptionsComponent implements OnInit, OnDestroy {
             this.detRef.detectChanges();
         }));
 
-        this.subs.push(this.form.valueChanges.subscribe(values =>
+        this.subs.push(this.form.valueChanges.subscribe(values => {
             this.saveAndCommit(values)
-        ));
+            this.detRef.detectChanges();
+        }));
 
         this.subs.push(this.form.get("useThemeDefaults").valueChanges.subscribe(useThemeDefaults => {
             if (useThemeDefaults) {
@@ -62,6 +63,7 @@ export class PublishOptionsComponent implements OnInit, OnDestroy {
                     clueStyle: fifteensquaredClueStyle,
                     definitionStyle: fifteensquaredDefinitionStyle,
                 });
+                this.detRef.detectChanges();
             }
         }));
 

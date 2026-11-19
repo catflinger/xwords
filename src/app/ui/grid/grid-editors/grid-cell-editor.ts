@@ -3,7 +3,7 @@ import { Direction, WritingDirection, GridNavigation } from 'src/app/model/inter
 import { Puzzle } from 'src/app/model/puzzle-model/puzzle';
 import { PuzzleModifier } from 'src/app/modifiers/puzzle-modifier';
 import { Clear } from 'src/app//modifiers/puzzle-modifiers/clear';
-import { SelectCellsForEdit } from 'src/app//modifiers/grid-modifiers/select-cells-for-edit';
+import { HighlightCells } from 'src/app/modifiers/grid-modifiers/highlight-cells';
 import { MakeCellEditable } from 'src/app//modifiers/grid-modifiers/make-cell-editable';
 import { UpdateCell } from 'src/app//modifiers/grid-modifiers/update-cell';
 import { GridEditor } from './grid-editor';
@@ -17,7 +17,7 @@ export class GridCellEditor extends GridEditor {
         let result: PuzzleModifier[] = [];
 
         result.push(new Clear());
-        result.push(new SelectCellsForEdit([entryCell]));
+        result.push(new HighlightCells([entryCell]));
         result.push(new MakeCellEditable(entryCell.id));
         return result;
     }
@@ -50,7 +50,7 @@ export class GridCellEditor extends GridEditor {
         }
 
         if (next) {
-            result.push(new SelectCellsForEdit([next]));
+            result.push(new HighlightCells([next]));
             result.push(new MakeCellEditable(next.id));
         }
 

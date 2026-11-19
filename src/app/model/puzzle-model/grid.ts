@@ -1,13 +1,13 @@
 import { IGrid, GridNavigation, Direction, ClueGroup, IGridReference, IGridCell, IGridEntry } from '../interfaces';
 import { GridCell } from './grid-cell';
-import { GridDecoratorLine } from './grid-decorator-line';
+import { GridLine } from './grid-line';
 import { GridProperties } from './grid-properties';
 import { GridReference } from './grid-reference';
 
 export class Grid implements IGrid {
     public readonly properties: GridProperties | null = null;
     public readonly cells: GridCell[];
-    public readonly decoration: { lines: GridDecoratorLine[] } = { lines: [] };
+    public readonly decoration: { lines: GridLine[] } = { lines: [] };
 
     constructor(data: any) {
         if (data) {
@@ -27,7 +27,7 @@ export class Grid implements IGrid {
 
             if (data.decoration?.lines && Array.isArray(data.decoration.lines)) {
                 data.decoration.lines.forEach((item: any) => {
-                    this.decoration.lines.push(new GridDecoratorLine(item));
+                    this.decoration.lines.push(new GridLine(item));
                 })
             }
 

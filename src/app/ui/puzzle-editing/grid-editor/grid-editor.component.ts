@@ -20,13 +20,20 @@ import { AppTrackData } from '../../../services/navigation/tracks/app-track-data
 import { PuzzleModifier } from 'src/app/modifiers/puzzle-modifier';
 import { GridComponent, BarClickEvent, GridTextEvent, GridNavigationEvent } from '../../grid/grid/grid.component';
 import { SetGridCaptions } from 'src/app/modifiers/grid-modifiers/set-grid-captions';
-import { SelectCellsForEdit } from 'src/app/modifiers/grid-modifiers/select-cells-for-edit';
+import { HighlightCells } from 'src/app/modifiers/grid-modifiers/highlight-cells';
 import { ClearGridCaptions } from 'src/app/modifiers/grid-modifiers/clear-grid-captions';
 import { ClearHiddenCells } from 'src/app/modifiers/grid-modifiers/clear-hidden-cells';
 import { distinct, filter, map, toArray } from 'rxjs/operators';
 import { cssColorNameFromValue} from "../../puzzle-publishing/color-control/colors";
+import { AddGridLine } from 'src/app/modifiers/grid-modifiers/add-gird-line';
+import { ClearGridLines } from 'src/app/modifiers/grid-modifiers/clear-grid-lines';
+import { GridLine } from 'src/app/model/puzzle-model/grid-line';
+import { SelectGridLine } from 'src/app/modifiers/grid-modifiers/select-grid-line';
+import { ClearGridLineSelection } from 'src/app/modifiers/grid-modifiers/clear-grid-line-selection';
+import { DeleteGridLine } from 'src/app/modifiers/grid-modifiers/delete-grid-line';
+import { UpdateGridLine } from 'src/app/modifiers/grid-modifiers/update-grid-line';
 
-type ToolType = "grid" | "text" | "color" | "properties" | "captions" | "cells";
+type ToolType = "grid" | "text" | "color" | "properties" | "captions" | "cells" | "lines";
 
 @Component({
     selector: 'app-grid-editor',
@@ -41,7 +48,7 @@ export class GridEditorComponent implements OnInit, OnDestroy {
     public symmetrical: boolean = true;
     public numbered: boolean = true;
     public showCaptions: boolean = true;
-    public options: GridControlOptions = { editor: GridEditors.cellEditor, showHiddenCells: false };
+    public options: GridControlOptions = { editor: GridEditors.cellEditor, showHiddenCells: false, showLines: "selected" };
     public gridEditors = GridEditors;
 
     public dataUrl: string | null = null;
@@ -253,23 +260,23 @@ export class GridEditorComponent implements OnInit, OnDestroy {
                     this.activePuzzle.updateAndCommit(new Clear());
                 }
                 break;
-                
+
             case "color":
                 let color: string = (cell.shading && cell.shading === this.form.value.shadingColor) ? "" : this.form.value.shadingColor;
                 if (cell.light && color) {
                     this.activePuzzle.updateAndCommit(new UpdateCell(cell.id, { shading: color }));
                 }
                 break;
-                        
+
             case "captions":
                 if (!this.numbered) {
-                    this.activePuzzle.updateAndCommit(new SelectCellsForEdit([cell]));
+                    this.activePuzzle.updateAndCommit(new HighlightCells([cell]));
                     if (this.captionControl) {
                         this.captionControl.nativeElement.focus();
                     }
                 }
                 break;
-                        
+
             case "cells":
                 let mods: PuzzleModifier[] = [
                     new UpdateCell(cell.id, { 
@@ -286,14 +293,30 @@ export class GridEditorComponent implements OnInit, OnDestroy {
                 if (this.puzzle?.grid?.properties?.numbered) {
                     mods.push(new SetGridCaptions());
                 }
-                
+
                 this.activePuzzle.updateAndCommit(...mods);
+                break;
+
+            case "lines":
+                const line = this.puzzle.grid.decoration?.lines?.find(line => line.selected);
+                if (line) {
+                    const ids = [...line.cellIds, cell.id];
+                    
+                    this.activePuzzle.updateAndCommit(
+                        new UpdateGridLine(line.id, {
+                            bendiness: line.bendiness,
+                            cellIds: ids
+                        }),
+                        new SelectGridLine(line.id)
+                    );
+                }
                 break;
 
             default:
                 // do nothing
                 break;
         }
+        this.detRef.detectChanges();
     }
 
     public onBarClick(event: BarClickEvent) {

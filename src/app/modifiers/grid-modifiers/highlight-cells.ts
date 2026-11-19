@@ -2,7 +2,7 @@ import { PuzzleModifier } from '../puzzle-modifier';
 import { IPuzzle } from '../../model/interfaces';
 import { GridCell } from 'src/app/model/puzzle-model/grid-cell';
 
-export class SelectCellsForEdit extends PuzzleModifier {
+export class HighlightCells extends PuzzleModifier {
     constructor(private cells: readonly GridCell[]) {  super(); }
 
     exec(puzzle: IPuzzle) {

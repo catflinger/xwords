@@ -5,6 +5,8 @@ export type AlertType = "info" | "danger";
 
 export type UIResult = "ok" | "cancel" | "back";
 
+export type GridLinesDisplayOption = "all" | "selected" | "none";
+
 export type GridSizes = "small" | "large";
 
 export const fifteenSquaredBlack = "#424242";
@@ -62,11 +64,11 @@ export interface GridControlOptions {
     hideHighlight?: boolean;
     hideGridCaptions?: boolean;
     showConflicts?: boolean;
-    //enableTextEdit?: boolean;
     editor?: Symbol;
     size?: GridSizes;
     color?: string;
     showHiddenCells?: boolean;
+    showLines?: GridLinesDisplayOption;
 }
 
 export const GridEditors = {

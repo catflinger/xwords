@@ -17,7 +17,7 @@ import { PuzzleModifier } from 'src/app/modifiers/puzzle-modifier';
 import { SpotDiagonalUp } from 'src/app/modifiers/grid-modifiers/spot-diagonal-up';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { SpotDiagonalDown } from 'src/app/modifiers/grid-modifiers/spot-diagonal-down';
-import { SelectCellsForEdit } from 'src/app/modifiers/grid-modifiers/select-cells-for-edit';
+import { HighlightCells } from 'src/app/modifiers/grid-modifiers/highlight-cells';
 import { Clear } from 'src/app/modifiers/puzzle-modifiers/clear';
 import { SpotCells } from 'src/app/modifiers/grid-modifiers/spot-cells';
 
@@ -264,7 +264,7 @@ export class NinaFinderComponent implements OnInit {
     }
 
     public onWordClick(word: WordfinderResult) {
-        this.scratchpad.update(new SpotClear(), new SpotCells(word.cells));
+        this.scratchpad.update(new SpotClear(), new SpotCells(word.cells.map(c => c.id)));
     }
     
     public onBack() {

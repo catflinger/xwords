@@ -87,8 +87,8 @@ export class GridComponent implements OnInit, AfterViewInit, OnChanges {
             new GridParametersLarge();
 
         this.subs.push(
-            this.activePuzzle.observe().subscribe(
-                (puzzle) => {
+            this.activePuzzle.observe().subscribe({
+                next: (puzzle) => {
                     this.puzzle = puzzle;
 
                     if (puzzle && this.puzzle.grid) {
@@ -111,10 +111,11 @@ export class GridComponent implements OnInit, AfterViewInit, OnChanges {
                         this.detRef.detectChanges();
                     }
                 },
-                (err) => {
+
+                error: (err) => {
                     this.err = err;
                 }
-            )
+            })
         );
     }
 

@@ -4,6 +4,7 @@ import { Grid } from 'src/app/model/puzzle-model/grid';
 import { GridCell } from 'src/app/model/puzzle-model/grid-cell';
 import { GridProperties } from 'src/app/model/puzzle-model/grid-properties';
 import { IGridCell } from 'src/app/model/interfaces';
+import { GridLine } from 'src/app/model/puzzle-model/grid-line';
 
 export class GridDisplayInfo {
     public top: number = NaN;
@@ -25,18 +26,6 @@ export class GridPainterService {
 
 
     constructor() { }
-
-    // public getGridInfo(context: CanvasRenderingContext2D, grid: Grid, options: GridOptions): GridDisplayInfo {
-    //     let rect = context.canvas.getBoundingClientRect();
-
-    //     return {
-    //         top: rect.top + window.scrollX,
-    //         left: rect.bottom + window.scrollY,
-    //         height:rect.height,
-    //         width: rect.width,
-    //         unit: "px",
-    //     }
-    // }
 
     public getCellInfo(context: CanvasRenderingContext2D, grid: Grid, cellId: string, gridParams: GridParameters): GridDisplayInfo | null {
         let cell = grid.cells.find(c => c.id === cellId);
@@ -76,6 +65,14 @@ export class GridPainterService {
 
         if (caption) {
             this.drawGridCaption(context, caption, gridParams, grid.properties);
+        }
+
+        if (grid.decoration?.lines?.length) {
+            grid.decoration?.lines.forEach(line => {
+                if (options.showLines === "all" || (options.showLines === "selected" && line.selected)) {
+                    this.drawDecoratorLine(context, line, grid, gridParams);
+                }
+            });
         }
     }
 
@@ -323,4 +320,31 @@ export class GridPainterService {
 
     }
 
+    private drawDecoratorLine(context: CanvasRenderingContext2D, line: GridLine, grid: Grid, params: GridParameters) {
+        
+        if (line.cellIds.length >= 2) {
+            console.log("drawing a line")
+    
+            const firstCell = this.getCellInfo(context, grid, line.cellIds[0], params);
+            const firstPoint: {x: number, y: number} = { 
+                x: firstCell.left + firstCell.width / 2,
+                y: firstCell.top + firstCell.height / 2,
+            };
+            
+            context.beginPath();
+            context.strokeStyle = "blue";
+            context.moveTo(firstPoint.x, firstPoint.y);
+            
+            line.cellIds.slice(1).forEach(id => {
+                const nextCell = this.getCellInfo(context, grid, id, params);
+                const nextPoint: {x: number, y: number} = { 
+                    x: nextCell.left + nextCell.width / 2,
+                    y: nextCell.top + nextCell.height / 2,
+                };
+                context.lineTo(nextPoint.x, nextPoint.y);
+            });
+
+            context.stroke();
+        }
+    }
 }

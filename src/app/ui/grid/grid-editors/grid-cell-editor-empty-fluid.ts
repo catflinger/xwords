@@ -2,7 +2,7 @@ import { WritingDirection, GridNavigation } from 'src/app/model/interfaces';
 import { Puzzle } from 'src/app/model/puzzle-model/puzzle';
 import { PuzzleModifier } from 'src/app/modifiers/puzzle-modifier';
 import { UpdateCell } from 'src/app//modifiers/grid-modifiers/update-cell';
-import { SelectCellsForEdit } from 'src/app//modifiers/grid-modifiers/select-cells-for-edit';
+import { HighlightCells } from 'src/app/modifiers/grid-modifiers/highlight-cells';
 import { Clear } from 'src/app//modifiers/puzzle-modifiers/clear';
 import { MakeCellEditable } from 'src/app//modifiers/grid-modifiers/make-cell-editable';
 import { GridCellEditor } from './grid-cell-editor';
@@ -29,7 +29,7 @@ export class GridCellEditorEmptyFluid extends GridCellEditor {
             let next = this.getNextEditableCell(puzzle, context.editCell, "right");
 
             if (next) {
-                result.push(new SelectCellsForEdit([next]));
+                result.push(new HighlightCells([next]));
                 result.push(new MakeCellEditable(next.id));
             }
         }

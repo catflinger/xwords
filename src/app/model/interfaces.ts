@@ -303,8 +303,11 @@ export interface IGridDecoration {
 }
 
 export interface IGridLine {
-    cellIds: number[];
+    id: string;
+    cellIds: string[];
     bendiness: number;
+    selected: boolean;
+    color: string;
 }
 
 export interface IPuzzle {

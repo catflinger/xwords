@@ -3,15 +3,16 @@ import { IPuzzle } from '../../model/interfaces';
 import { GridCell } from 'src/app/model/puzzle-model/grid-cell';
 
 export class SpotCells extends PuzzleModifier {
-    constructor(private cells: readonly GridCell[]) {  super(); }
+    constructor(private cellIds: readonly string[]) {  super(); }
 
     exec(puzzle: IPuzzle) {
         if (puzzle && puzzle.grid) {
-            puzzle.grid.cells.forEach(cell => {
-                const target = this.cells.find(c => c.id === cell.id);
-                if (target) {
+
+            // find the cells to spotlight
+            const cells = puzzle.grid.cells.filter(c => this.cellIds.includes(c.id));
+
+            cells.forEach(cell => {
                     this.spotlight(cell);
-                }
             });
         }
     }
