@@ -1,17 +1,15 @@
-<div class="mt-3" *ngIf="puzzle">
-    <p>
-        COMING SOON: This tab allows you to draw lines on the grid.  
-        Useful for advanced cryptic such the Inquisitor or The Listener.
-    </p>
-    <div>
-        <button type="button" class="btn btn-primary" (click)="onRemoveAllLines()">Clear all lines</button>
+<div class="mt-5" *ngIf="puzzle">
+    <div class="mt-5">
+        <button type="button" class="btn btn-primary me-3" (click)="onRemoveAllLines()">Delete all</button>
+        <button type="button" class="btn btn-primary" (click)="onAddLine()">Add line</button>
     </div>
-    Grid lines :
-    <div *ngFor="let line of puzzle?.grid?.decoration?.lines" class="border" [ngClass]="{ 'bg-warning' : line.selected }">
-        <button class="btn btn-primary" (click)="onLineSelect(line)">Select me</button>
+    <p class="mt-5">Grid lines :</p>
+    <div class="mt-5" *ngFor="let line of puzzle?.grid?.decoration?.lines" class="border" [ngClass]="{ 'bg-warning' : line.selected }">
+        <button class="btn btn-primary me-2" (click)="onSelectLine(line)">Select me</button>
+        <button class="btn btn-primary" (click)="onDeleteLine(line)">Delete me</button>
         <span *ngFor="let cellId of line.cellIds"> {{cellId}} </span>
     </div>
-    <div>
+    <div class="mt-5">
         <button type="button" class="btn btn-primary" (click)="onClearLineSelection()">Clear selection</button>
     </div>
 </div>

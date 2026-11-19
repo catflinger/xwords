@@ -2,8 +2,10 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@
 import { Subscription } from 'rxjs';
 import { GridLine } from 'src/app/model/puzzle-model/grid-line';
 import { Puzzle } from 'src/app/model/puzzle-model/puzzle';
+import { AddGridLine } from 'src/app/modifiers/grid-modifiers/add-gird-line';
 import { ClearGridLineSelection } from 'src/app/modifiers/grid-modifiers/clear-grid-line-selection';
 import { ClearGridLines } from 'src/app/modifiers/grid-modifiers/clear-grid-lines';
+import { DeleteGridLine } from 'src/app/modifiers/grid-modifiers/delete-grid-line';
 import { SelectGridLine } from 'src/app/modifiers/grid-modifiers/select-grid-line';
 import { IActivePuzzle } from 'src/app/services/puzzles/puzzle-management.service';
 
@@ -46,7 +48,15 @@ export class GridLinesComponent implements OnInit {
         this.activePuzzle.updateAndCommit(new ClearGridLines());
     }
 
-    public onLineSelect(line: GridLine) {
+    public onAddLine() {
+        this.activePuzzle.updateAndCommit(new AddGridLine(0, [], "blue", true));
+    }
+
+    public onDeleteLine(line: GridLine) {
+        this.activePuzzle.updateAndCommit(new DeleteGridLine(line.id));
+    }
+
+    public onSelectLine(line: GridLine) {
         this.activePuzzle.updateAndCommit(new SelectGridLine(line.id));
     }
 

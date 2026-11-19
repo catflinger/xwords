@@ -115,6 +115,15 @@ export class HomeComponent implements OnInit, OnDestroy {
         });
     }
 
+    public onEditGrid(id: string) {
+        this.appService.clear();
+        this.puzzleManagement.openPuzzle(id)
+        .then(() => {
+            this.navService.beginTrack("createPuzzleTrack", {}, "edit-grid");
+            this.changeRef.detectChanges();
+        });
+    }
+
     public onPreview(id: string) {
         this.appService.clear();
         this.puzzleManagement.openPuzzle(id)
@@ -135,7 +144,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     public onRename(id: string) {
         this.appService.clear();
         this.puzzleManagement.openPuzzle(id)
-        .then((puzzle) => {
+        .then(() => {
             this.navService.gotoRoute(["rename-puzzle"]);
         });
     }

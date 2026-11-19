@@ -48,7 +48,7 @@ export class GridEditorComponent implements OnInit, OnDestroy {
     public symmetrical: boolean = true;
     public numbered: boolean = true;
     public showCaptions: boolean = true;
-    public options: GridControlOptions = { editor: GridEditors.cellEditor, showHiddenCells: false, showLines: "selected" };
+    public options: GridControlOptions = { editor: GridEditors.cellEditor, showHiddenCells: false, showLines: "none" };
     public gridEditors = GridEditors;
 
     public dataUrl: string | null = null;
@@ -142,6 +142,7 @@ export class GridEditorComponent implements OnInit, OnDestroy {
         this.appService.clear();
         //this.tool = event.nextId as ToolType;
         this.options.showHiddenCells = event.nextId === "cells";
+        this.options.showLines = event.nextId === "lines" ? "all" : "none";
         this.activePuzzle.updateAndCommit(new Clear());
         this.detRef.detectChanges();
     }
