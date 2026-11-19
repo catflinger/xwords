@@ -305,7 +305,6 @@ export class GridEditorComponent implements OnInit, OnDestroy {
                     
                     this.activePuzzle.updateAndCommit(
                         new UpdateGridLine(line.id, {
-                            bendiness: line.bendiness,
                             cellIds: ids
                         }),
                         new SelectGridLine(line.id)

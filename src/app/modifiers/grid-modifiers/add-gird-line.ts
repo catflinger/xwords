@@ -5,9 +5,10 @@ import { SelectGridLine } from './select-grid-line';
 
 export class AddGridLine extends PuzzleModifier {
     constructor(
-        private bendiness: number,
+        private tension: number,
         private cellIds: string[],
         private color: string,
+        private closed: boolean = false,
         private selected: boolean = false
     ) {  super(); }
 
@@ -17,9 +18,11 @@ export class AddGridLine extends PuzzleModifier {
             puzzle.grid.decoration.lines.push({
                 id,
                 color: this.color,
-                bendiness: this.bendiness,
+                tension: this.tension,
                 cellIds: [...this.cellIds],
-                selected:this.selected
+                closed: this.closed,
+                selected:this.selected,
+                thickness: "medium"
             });
 
             if (this.selected) {

@@ -1,11 +1,13 @@
-import { IGridLine } from "../interfaces";
+import { GridLineThickness, IGridLine } from "../interfaces";
 
 export class GridLine implements IGridLine{
-    public readonly id: string;
+    public readonly id: string = "";
     public readonly cellIds: string[] = [];
-    public readonly bendiness: number = 0;
+    public readonly tension: number = 0;
+    public readonly closed: boolean = false;
     public readonly selected: boolean = false;
     public readonly color: string = "black";
+    public readonly thickness: GridLineThickness;
 
     constructor(data: any) {
         if (data?.id && typeof(data.id === "string")) {
@@ -16,15 +18,13 @@ export class GridLine implements IGridLine{
             this.color = data.color;
         }
         
-        if (data?.bendiness && typeof(data.bendiness === "number")) {
-            this.bendiness = data.bendiness;
-        }
+        this.thickness = typeof(data?.thickness === "string") ? data.thickness : "medium";
 
-        if (typeof(data.selected === "boolean")) {
-            this.selected = data.selected;
-        } else {
-            this.selected = false;
-        }
+        this.tension = typeof(data?.tension === "number") ? data.tension : 0;
+
+        this.closed = typeof(data?.closed) === "boolean" ? data.closed : false;
+
+        this.selected = typeof(data?.selected) === "boolean" ? data.selected : false;
         
         if (data?.cellIds && Array.isArray(data.cellIds)) {
             data.cellIds.forEach(id => {
