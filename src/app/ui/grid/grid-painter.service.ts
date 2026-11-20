@@ -20,7 +20,16 @@ export interface GridLineDisplayOptions {
     tension: number,
     color: string,
     closed:boolean
+}
 
+interface Point {
+    x: number,
+    y: number
+}
+
+interface Vector {
+    x: number,
+    y: number
 }
 
 const gridLineOptionsDefaults: GridLineDisplayOptions = {
@@ -342,151 +351,105 @@ export class GridPainterService {
 
         if (line.cellIds.length >= 2) {
 
-            let xxxxxxxx = line.cellIds
+            const cellCentres = line.cellIds
             .map(id => this.getCellInfo(context, grid, id, params))
             .map(info => {
-                const point: { x: number, y: number } = {
+                return {
                     x: info.left + info.width / 2,
                     y: info.top + info.height / 2,
-                };
-                return [point.x, point.y];
+                } as Point;
             })
-            .flat();
 
-        //console.log(`xxxxxxx: ${JSON.stringify(xxxxxxxx, null, 2)}`)
+            const curvePoints = this.getCurvePoints(cellCentres, gridLineOptionsDefaults);
 
-        this.drawCurve(context, xxxxxxxx, gridLineOptionsDefaults); //default tension=0.5
+            context.beginPath();
+            context.moveTo(curvePoints[0].x, curvePoints[0].y);
 
-            // console.log("drawing a line");
+            for(let i = 1; i < curvePoints.length; i++) {
+                context.lineTo(curvePoints[i].x, curvePoints[i].y);
+            }
 
-            // const firstCell = this.getCellInfo(context, grid, line.cellIds[0], params);
-            // const firstPoint: { x: number, y: number } = {
-            //     x: firstCell.left + firstCell.width / 2,
-            //     y: firstCell.top + firstCell.height / 2,
-            // };
+            context.stroke();
 
-            // context.beginPath();
-            // context.strokeStyle = "blue";
-            // context.moveTo(firstPoint.x, firstPoint.y);
-
-            // line.cellIds.slice(1).forEach(id => {
-            //     const nextCell = this.getCellInfo(context, grid, id, params);
-            //     const nextPoint: { x: number, y: number } = {
-            //         x: nextCell.left + nextCell.width / 2,
-            //         y: nextCell.top + nextCell.height / 2,
-            //     };
-            //     context.lineTo(nextPoint.x, nextPoint.y);
-            // });
-
-            // context.stroke();
         }
     }
 
-
-    private drawCurve(ctx, ptsa:number[], options: GridLineDisplayOptions): void {
-
-        ctx.beginPath();
-
-        //this.drawLines(ctx, this.getCurvePoints(ptsa, tension, isClosed, numOfSegments));
-        this.drawLines(ctx, this.getCurvePoints(ptsa, options));
-
-        if (options.showPoints) {
-            ctx.beginPath();
-            for (let i = 0; i < ptsa.length - 1; i += 2)
-                ctx.rect(ptsa[i] - 2, ptsa[i + 1] - 2, 4, 4);
-        }
-
-        ctx.stroke();
-    }
-
-    private drawLines(context: CanvasRenderingContext2D, pts: number[]) {
-        context.moveTo(pts[0], pts[1]);
-        for(let i=2; i<pts.length-1; i+=2) {
-            context.lineTo(pts[i], pts[i+1]);
-        }
-    }
-
-    private getCurvePoints(pts: number[], options: GridLineDisplayOptions): number[] {
-
-        // use input value if provided, or use a default value   
+    private getCurvePoints(points: Point[], options: GridLineDisplayOptions): Point[] {
+        let result: Point[] = [];
         const numOfSegments = 16;
 
-        let _pts: number[] = [];
-        let res: number[] = [];    // clone array
-        
-        let x: number;
-        let y: number;           // our x,y coords
-        
-        let t1x: number; // tension vectors
-        let t2x: number;
-        let t1y: number;
-        let t2y: number;
-        
-        let c1: number;
-        let c2: number;
-        let c3: number;
-        let c4: number;     // cardinal points
+        // This method creates a cardinal spline following the points in the input array.
+        // A "curved" line is simulated by drawing a succession of small straight lines.
+        // numSegments defines the number of strainght lines to draw between each two input points
 
-        // clone array so we don't change the original
-        _pts = pts.slice(0);
+        // the "padded" array contains two extra ponts, one at the start and one at the end
+        const _points = this.padGridLinePoints(points, options);
 
-        // The algorithm require a previous and next point to the actual point array.
-        // Check if we will draw closed or open curve.
-        // If closed, copy end points to beginning and first points to end
-        // If open, duplicate first points to befinning, end points to end
-        if (options.closed) {
-            _pts.unshift(pts[pts.length - 1]);
-            _pts.unshift(pts[pts.length - 2]);
-            _pts.unshift(pts[pts.length - 1]);
-            _pts.unshift(pts[pts.length - 2]);
-            _pts.push(pts[0]);
-            _pts.push(pts[1]);
-        }
-        else {
-            _pts.unshift(pts[1]);   //copy 1. point and insert at beginning
-            _pts.unshift(pts[0]);
-            _pts.push(pts[pts.length - 2]); //copy last point and append
-            _pts.push(pts[pts.length - 1]);
-        }
+        // iterate through each of the actual line points (omit the padding at the beginning and end)
+        for (let j = 1; j < _points.length - 2; j++) {
 
-        // ok, lets start..
+            const prev = _points[j -1];     // the end of the previous line
+            const start = _points[j];       // the start point for this line
+            const end = _points[j + 1];     // the end point for this line
+            const next = _points[j + 2];    // the start of the following line
 
-        // 1. loop goes through point array
-        // 2. loop goes through each segment between the 2 pts + 1e point before and after
-        //
-        //   previousPoint --- thisPoint ---- nextPoint
-        //   (i, i+1)          (i+2, i+3)     (i+4 i+5)
-        //
-        for (let i = 2; i < (_pts.length - 4); i += 2) {
+            // for each point in the line create line sements between this point (first) and its follower (second)
+            // the points before and after these are needed to ensure the start and end segments fit smothly with 
+            // the end and start from the previous and following pairs of points
             for (let t = 0; t <= numOfSegments; t++) {
 
-                // calc tension vectors
-                t1x = (_pts[i + 2] - _pts[i - 2]) * options.tension;
-                t2x = (_pts[i + 4] - _pts[i]) * options.tension;
-
-                t1y = (_pts[i + 3] - _pts[i - 1]) * options.tension;
-                t2y = (_pts[i + 5] - _pts[i + 1]) * options.tension;
-
-                // calc step
                 const step = t / numOfSegments;
 
-                // calc cardinals
-                c1 = 2 * Math.pow(step, 3) - 3 * Math.pow(step, 2) + 1;
-                c2 = -(2 * Math.pow(step, 3)) + 3 * Math.pow(step, 2);
-                c3 = Math.pow(step, 3) - 2 * Math.pow(step, 2) + step;
-                c4 = Math.pow(step, 3) - Math.pow(step, 2);
+                // calc tension vectors
+                const t1: Vector = {
+                    x: (end.x - prev.x) * options.tension,
+                    y: (end.y - prev.y) * options.tension
+                }
 
-                // calc x and y cords with common control vectors
-                x = c1 * _pts[i] + c2 * _pts[i + 2] + c3 * t1x + c4 * t2x;
-                y = c1 * _pts[i + 1] + c2 * _pts[i + 3] + c3 * t1y + c4 * t2y;
+                const t2: Vector = {
+                    x: (next.x - start.x) * options.tension,
+                    y: (next.y - start.y) * options.tension
+                }
 
-                //store points in array
-                res.push(x);
-                res.push(y);
+                // calculate the cardinals
+                const c1 = 2 * Math.pow(step, 3) - 3 * Math.pow(step, 2) + 1;
+                const c2 = -(2 * Math.pow(step, 3)) + 3 * Math.pow(step, 2);
+                const c3 = Math.pow(step, 3) - 2 * Math.pow(step, 2) + step;
+                const c4 = Math.pow(step, 3) - Math.pow(step, 2);
 
+                // add the new curve point
+                result.push({
+                    x: c1 * start.x + c2 * end.x + c3 * t1.x + c4 * t2.x,
+                    y: c1 * start.y + c2 * end.y + c3 * t1.y + c4 * t2.y
+                });
             }
         }
 
-        return res;
+        return result;
     }
+
+    private padGridLinePoints(points: Point[], options: GridLineDisplayOptions): Point[] {
+        // clone array so we don't change the original
+        let _points: Point[] = points.slice(0);
+
+        // To maintain a smooth curve at the beginning and end of the visible line
+        // the point generation algorithm requires two extra "virtual" points:
+        // a virtual point before the first point in the array, - where the line came from
+        // a virtual after the final point in the array, - where the line is going to next
+
+        // If closed, copy end points to beginning and first points to end
+        // If open, duplicate first points to befinning, end points to end
+        if (options.closed) {
+            _points.unshift(points[points.length - 1]);
+            _points.unshift(points[points.length - 1]);
+            _points.push(points[0]);
+        }
+        else {
+            _points.unshift(points[1]);   //copy 1. point and insert at beginning
+            _points.push(points[points.length - 2]); //copy last point and append
+        }
+
+        return _points;
+    }
+
 }

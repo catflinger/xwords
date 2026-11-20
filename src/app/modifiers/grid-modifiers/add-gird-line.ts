@@ -22,7 +22,9 @@ export class AddGridLine extends PuzzleModifier {
                 cellIds: [...this.cellIds],
                 closed: this.closed,
                 selected:this.selected,
-                thickness: "medium"
+                thickness: "medium",
+                lineStyle: "solid",
+                lineType: "curved"
             });
 
             if (this.selected) {

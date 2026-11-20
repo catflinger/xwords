@@ -4,7 +4,10 @@ import { DateTime } from 'luxon';
 export const latestPuzzleVersion: number = 1; 
 
 /*************************** Type ALIASES FOR IPUZZLE ***************************************/
+export type GridLineType = "straight" | "curved";
+export type GridLineStyle = "solid" | "dash";
 export type GridLineThickness = "thin" | "medium" | "thick";
+
 export type ClueGroup = "across" | "down" | "orphan";
 export type Direction = "across" | "down";
 export type PuzzleProvider =
@@ -305,6 +308,8 @@ export interface IGridDecoration {
 export interface IGridLine {
     id: string;
     cellIds: string[];
+    lineType: GridLineType;
+    lineStyle: GridLineStyle;
     tension: number;
     thickness: GridLineThickness;
     closed: boolean;

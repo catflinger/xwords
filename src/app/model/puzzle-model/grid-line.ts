@@ -1,4 +1,4 @@
-import { GridLineThickness, IGridLine } from "../interfaces";
+import { GridLineStyle, GridLineThickness, GridLineType, IGridLine } from "../interfaces";
 
 export class GridLine implements IGridLine{
     public readonly id: string = "";
@@ -8,6 +8,8 @@ export class GridLine implements IGridLine{
     public readonly selected: boolean = false;
     public readonly color: string = "black";
     public readonly thickness: GridLineThickness;
+    public readonly lineStyle: GridLineStyle;
+    public readonly lineType: GridLineType;
 
     constructor(data: any) {
         if (data?.id && typeof(data.id === "string")) {
@@ -19,6 +21,10 @@ export class GridLine implements IGridLine{
         }
         
         this.thickness = typeof(data?.thickness === "string") ? data.thickness : "medium";
+
+        this.lineType = typeof(data?.lineType === "string") ? data.lineType : "curve";
+
+        this.lineStyle = typeof(data?.lineStyle === "string") ? data.thickness : "solid";
 
         this.tension = typeof(data?.tension === "number") ? data.tension : 0;
 
