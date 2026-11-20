@@ -94,13 +94,11 @@ export class GridPainterService {
             this.drawGridCaption(context, caption, gridParams, grid.properties);
         }
 
-        if (grid.decoration?.lines?.length) {
-            grid.decoration?.lines.forEach(line => {
-                if (options.showLines === "all" || (options.showLines === "selected" && line.selected)) {
-                    this.drawDecoratorLine(context, line, grid, gridParams);
-                }
-            });
-        }
+        grid.decoration?.lines?.forEach(line => {
+            if (options.showLines === "all" || (options.showLines === "selected" && line.selected)) {
+                this.drawDecoratorLine(context, line, grid, gridParams);
+            }
+        });
     }
 
     private drawCell(context: CanvasRenderingContext2D, cell: GridCell, options: GridControlOptions, gridParams: GridParameters | null, gridProperties: GridProperties | null) {
@@ -362,15 +360,16 @@ export class GridPainterService {
 
             const curvePoints = this.getCurvePoints(cellCentres, gridLineOptionsDefaults);
 
+            context.save();
+            context.strokeStyle = line.color;
+            context.lineWidth = line.thickness === "medium" ? 4 : 2
+
             context.beginPath();
             context.moveTo(curvePoints[0].x, curvePoints[0].y);
-
-            for(let i = 1; i < curvePoints.length; i++) {
-                context.lineTo(curvePoints[i].x, curvePoints[i].y);
-            }
+            curvePoints.slice(1).forEach(point => context.lineTo(point.x, point.y));
 
             context.stroke();
-
+            context.restore();
         }
     }
 
