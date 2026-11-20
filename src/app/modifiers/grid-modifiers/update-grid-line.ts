@@ -7,6 +7,7 @@ export class UpdateGridLine extends PuzzleModifier {
         public args: {
             tension?: number,
             cellIds?: string[],
+            color?: string,
             closed?: boolean,
             thickness?: GridLineThickness
         }
@@ -22,6 +23,9 @@ export class UpdateGridLine extends PuzzleModifier {
                 }
                 if (this.args.closed !== undefined) {
                     line.closed = this.args.closed;
+                }
+                if (this.args.color !== undefined) {
+                    line.color = this.args.color;
                 }
                 if (this.args.cellIds !== undefined) {
                     line.cellIds = [...this.args.cellIds];
