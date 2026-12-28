@@ -101,6 +101,9 @@ export class ParseMyCrossword extends PuzzleModifier {
             let clueText = (entry.clue as string).replace(/<[a-z/]+>/gi, "");
             let letterCount = Clue.getLetterCount(clueText);
 
+            // a redirect clue (eg "See 5") has no solution or format of its own
+            const redirect = this.getRedirect(crossword, entry.id);
+
             let clue: IClue = {
                 id: entry.id,
                 caption: entry.humanNumber,
@@ -108,10 +111,10 @@ export class ParseMyCrossword extends PuzzleModifier {
                 text: clueText,
                 solution: "",
                 hint: "",
-                letterCount: Clue.getLetterCount(clueText),
+                letterCount,
                 annotation: null,
-                redirect: this.getRedirect(crossword, entry.id),
-                format: this.getSolutionFormat(letterCount),
+                redirect,
+                format: redirect ? "" : Clue.getAnswerFormat(letterCount),
                 highlight: false,
                 answers: [""],
                 link: {
@@ -144,7 +147,7 @@ export class ParseMyCrossword extends PuzzleModifier {
                         direction: entry.direction
                     }));
 
-                    if (entry.solution) {
+                    if (entry.solution && !redirect) {
                         clue.solution += " " + entry.solution;
                     }
                 }
@@ -209,61 +212,6 @@ export class ParseMyCrossword extends PuzzleModifier {
         grid.properties.showCaptions = true;
 
         puzzle.grid = grid;
-    }
-
-    private getSolutionFormat(letterCount: string): string {
-        let digits = "";
-        let format = "";
-
-        if (letterCount) {
-            //for each number write a sequence of commas as placeholder
-            //for each comma write a space
-            //ingnore spaces
-            //write everything else unchanged
-            //for example the format string for (3, 2-5) becomes ",,, ,,-,,,,,"
-
-            Array.from(letterCount).forEach((ch) => {
-
-                //concatenate adjacent digits into a string
-                if (/[0-9]/.test(ch)) {
-                    digits += ch;
-                }
-                else
-                {
-                    //no more digits so write out the placeholder for the previous word (if there is one)
-                    if (digits.length > 0)
-                    {
-                        let wordLength = parseInt(digits);
-                        for (let i = 0; i < wordLength; i++) {
-                            format += ",";
-                        }
-                        digits = "";
-                    }
-
-                    //now write the punctuation characters
-                    if (ch == ',')
-                    {
-                        format += ' ';
-                    }
-                    // skip whitespace
-                    else if (/[^\S]/.test(ch))
-                    {
-                        format += ch;
-                    }
-                }
-
-            });
-
-            //write out the placeholder for the remaining word (if there is one)
-            if (digits.length > 0) {
-                let wordLength = parseInt(digits);
-                for (let i = 0; i < wordLength; i++) {
-                    format += ",";
-                }
-            }
-
-            return format;
-        }
     }
 
     private getRedirect(crossword: IMxwCrossword, clueId: string): string {

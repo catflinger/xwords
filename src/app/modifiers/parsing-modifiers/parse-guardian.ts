@@ -82,8 +82,21 @@ export class ParseGuardian extends PuzzleModifier {
     private parseSetter(puzzle: IPuzzle, crossword: IGuardianCrossword) {
         const providerString = this.providerService.getProviderString(puzzle.info.provider);
 
-        puzzle.info.setter = crossword.creator.name;
-        puzzle.info.title = `${providerString} ${crossword.name} by ${puzzle.info.setter}`;
+        // not every puzzle has a setter
+        const setter = crossword.creator?.name ?? "";
+        const by = setter ? ` by ${setter}` : "";
+
+        puzzle.info.setter = setter;
+
+        const provider = puzzle.info.provider;
+
+        if (provider === "quiptic" || provider === "quick-cryptic") {
+            // the name of these puzzles already includes the series name, so use the number instead
+            const serialNumber = crossword.number ? ` ${crossword.number.toLocaleString("en-GB")}` : "";
+            puzzle.info.title = `Guardian ${providerString}${serialNumber}${by}`;
+        } else {
+            puzzle.info.title = `${providerString} ${crossword.name}${by}`;
+        }
     }
 
     private parseDate(puzzle: IPuzzle, crossword: IGuardianCrossword) {
@@ -103,6 +116,9 @@ export class ParseGuardian extends PuzzleModifier {
             let clueText = (entry.clue as string).replace(/<[a-z/]+>/gi, "");
             let letterCount = Clue.getLetterCount(clueText);
 
+            // a redirect clue (eg "See 5") has no solution or format of its own
+            const redirect = this.getRedirect(crossword, entry.id);
+
             let clue: IClue = {
                 id: entry.id,
                 caption: entry.humanNumber,
@@ -110,10 +126,10 @@ export class ParseGuardian extends PuzzleModifier {
                 text: clueText,
                 solution: "",
                 hint: "",
-                letterCount: Clue.getLetterCount(clueText),
+                letterCount,
                 annotation: null,
-                redirect: this.getRedirect(crossword, entry.id),
-                format: this.getSolutionFormat(letterCount),
+                redirect,
+                format: redirect ? "" : Clue.getAnswerFormat(letterCount),
                 highlight: false,
                 answers: [""],
                 link: {
@@ -133,6 +149,8 @@ export class ParseGuardian extends PuzzleModifier {
                 lineNumber: index + 1,
             };
 
+            let letters = "";
+
             entry.group.forEach((groupId: string) => {
 
                 //The group array in the json contains a list of entry ids, each id references an 
@@ -146,13 +164,13 @@ export class ParseGuardian extends PuzzleModifier {
                         direction: entry.direction
                     }));
 
-                    if (entry.solution) {
-                        clue.solution += " " + entry.solution;
-                    }
+                    letters += entry.solution?.trim() ?? "";
                 }
-
-                clue.solution = clue.solution.trim();
             });
+
+            if (!redirect) {
+                clue.solution = this.formatSolution(letters, letterCount);
+            }
 
             puzzle.clues.push(clue);
         });
@@ -213,59 +231,27 @@ export class ParseGuardian extends PuzzleModifier {
         puzzle.grid = grid;
     }
 
-    private getSolutionFormat(letterCount: string): string {
-        let digits = "";
-        let format = "";
+    // Divide the letters of a solution into words according to the letter count,
+    // for example "DOUBLEDECKER" with "6-6" becomes "DOUBLE-DECKER"
+    private formatSolution(letters: string, letterCount: string): string {
+        let result = "";
+        let count = 0;
+        const parts = /(\d+)([^\d]*)/g;
+        let match: RegExpExecArray;
 
-        if (letterCount) {
-            //for each number write a sequence of commas as placeholder
-            //for each comma write a space
-            //ingnore spaces
-            //write everything else unchanged
-            //for example the format string for (3, 2-5) becomes ",,, ,,-,,,,,"
+        while ((match = parts.exec(letterCount))) {
+            const length = parseInt(match[1], 10);
 
-            Array.from(letterCount).forEach((ch) => {
-
-                //concatenate adjacent digits into a string
-                if (/[0-9]/.test(ch)) {
-                    digits += ch;
-                }
-                else
-                {
-                    //no more digits so write out the placeholder for the previous word (if there is one)
-                    if (digits.length > 0)
-                    {
-                        let wordLength = parseInt(digits);
-                        for (let i = 0; i < wordLength; i++) {
-                            format += ",";
-                        }
-                        digits = "";
-                    }
-
-                    //now write the punctuation characters
-                    if (ch == ',')
-                    {
-                        format += ' ';
-                    }
-                    // skip whitespace
-                    else if (/[^\S]/.test(ch))
-                    {
-                        format += ch;
-                    }
-                }
-
-            });
-
-            //write out the placeholder for the remaining word (if there is one)
-            if (digits.length > 0) {
-                let wordLength = parseInt(digits);
-                for (let i = 0; i < wordLength; i++) {
-                    format += ",";
-                }
+            // the letter count does not fit the solution, so leave it unformatted
+            if (count + length > letters.length) {
+                return letters;
             }
 
-            return format;
+            result += letters.substring(count, count + length) + match[2];
+            count += length;
         }
+
+        return count > 0 ? result.replace(/,/g, " ").trim() : letters;
     }
 
     private getRedirect(crossword: IGuardianCrossword, clueId: string): string {

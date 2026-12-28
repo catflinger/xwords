@@ -33,6 +33,9 @@ export class ProviderService {
             case "quiptic":
                 result = "Quiptic";
                 break;
+            case "quick-cryptic":
+                result = "Quick Cryptic";
+                break;
             case "independent":
                 result = "Independent";
                 break;

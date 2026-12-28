@@ -71,7 +71,9 @@ export class OpenPuzzleComponent implements OnInit, OnDestroy {
                 this.navService.navigate("parse");
 
             } else if (params.provider === "cryptic" ||
-                params.provider === "prize") {
+                params.provider === "prize" ||
+                params.provider === "quiptic" ||
+                params.provider === "quick-cryptic") {
 
                 this.navService.navigate("parse-guardian");
 

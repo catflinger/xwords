@@ -17,6 +17,7 @@ import { UpdateProvision } from 'src/app/modifiers/puzzle-modifiers/update-provi
 import { FactoryResetClues } from 'src/app/modifiers/clue-modifiers/factory-reset-clues';
 import { UpdatePuzzleOptions } from 'src/app/modifiers/publish-options-modifiers/update-puzzle-options';
 import { ParseGuardian } from 'src/app/modifiers/parsing-modifiers/parse-guardian';
+import { ApplyQuickCrypticSettings } from 'src/app/modifiers/puzzle-modifiers/apply-quick-cryptic-settings';
 import * as luxon from 'luxon';
 import { ProviderService } from '../puzzles/provider.service';
 import { ParseMyCrossword } from 'src/app/modifiers/parsing-modifiers/parse-my-crossword';
@@ -168,6 +169,7 @@ export class UIProcessService implements NavProcessor<AppTrackData> {
             this.activePuzzle.updateAndCommit(
                 new ParseGuardian(this.providerService),
                 // Note: the following must be called after the parsing modifier
+                new ApplyQuickCrypticSettings(),
                 new InitAnnotationWarnings(),
                 new UpdateInfo({ ready: true }),
             );

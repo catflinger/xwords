@@ -7,7 +7,6 @@ import { HttpPuzzleSourceService } from './http-puzzle-source.service';
 import { Clear } from '../../modifiers/puzzle-modifiers/clear';
 import { PuzzleModifier } from '../../modifiers/puzzle-modifier';
 import { PuzzleProvider, IPuzzleSummary, latestPuzzleVersion, IGrid } from '../../model/interfaces';
-import { InitAnnotationWarnings } from '../../modifiers/puzzle-modifiers/init-annotation-warnings';
 import { OpenPuzzleParamters } from '../../ui/general/app.service';
 import { AppResultSymbols } from '../common';
 import { UpdateInfo } from '../../modifiers/puzzle-modifiers/update-info';
@@ -17,15 +16,11 @@ import { MarkAsCommitted } from '../../modifiers/puzzle-modifiers/mark-as-commit
 import { MarkAsUncommitted } from '../../modifiers/puzzle-modifiers/mark-as-uncommitted';
 import { IPuzzle } from 'src/app/model/interfaces';
 import { QuillDelta } from 'src/app/model/puzzle-model/quill-delta';
-import { SetGridReferences } from 'src/app/modifiers/clue-modifiers/set-grid-references';
-import { SetRedirects } from 'src/app/modifiers/clue-modifiers/set-redirects';
 import { RenumberGid } from "src/app/modifiers/grid-modifiers/renumber-grid";
 import { SetGridCaptions } from "src/app/modifiers/grid-modifiers/set-grid-captions";
 import { UpdateProvision } from "src/app/modifiers/puzzle-modifiers/update-provision";
 import { fifteensquaredAnswerStyle, fifteensquaredClueStyle, fifteensquaredDefinitionStyle } from "src/app/model/puzzle-model/text-style";
-import { AddTextColumn } from "src/app/modifiers/publish-options-modifiers/add-text-column";
 import { DomSanitizer } from "@angular/platform-browser";
-import { UpdatePublsihOptions } from "src/app/modifiers/publish-options-modifiers/update-publish-options";
 
 // Note: using abstract classes rather than interfaces to enable them to be used
 // as injection tokens in the Angular DI. Interfaces cannot be used directly as injection tokens.
@@ -278,7 +273,9 @@ export class PuzzleManagementService implements IPuzzleManager, IActivePuzzle {
                 return this.newPuzzle(params.provider, reducers);
             });
 
-        } else if (params.provider === "cryptic" || params.provider === "prize" || params.provider.startsWith("mycrossword")) {
+        } else if (params.provider === "cryptic" || params.provider === "prize" || 
+            params.provider === "quiptic" || params.provider === "quick-cryptic" || 
+            params.provider.startsWith("mycrossword")) {
 
             result = this.httpPuzzleService.providePuzzle(params).then(puzzleExtract => {
                 return this.newPuzzle(params.provider, [new UpdateInfo({ source: puzzleExtract.text, href: puzzleExtract.href })]);
@@ -286,50 +283,7 @@ export class PuzzleManagementService implements IPuzzleManager, IActivePuzzle {
 
         } else {
 
-            result = this.httpPuzzleService.getPuzzle(params).then((response) => {
-                let puzzle = new Puzzle(response.puzzle);
-                let puzzleM: IPuzzle = JSON.parse(JSON.stringify(puzzle));
-
-                new InitAnnotationWarnings().exec(puzzleM);
-                new RenumberGid().exec(puzzleM);
-
-                // TO DO: find out why local parsing not working for Guardian Quick Cryptic
-                // this should use providePuzzle and be with cryptc and prize above
-
-                if (params.provider === "quick-cryptic") {
-                    new AddTextColumn("Trick").exec(puzzleM);
-                    new UpdateInfo({ href: response.href }).exec(puzzleM);
-
-                    if (puzzle?.info?.instructions) {
-                        const hints: string[] = this.parseHintsFromInstructions(puzzle.info.instructions);
-
-                        // The guardian quick criptic contains some help for novice solvers in the special instructions.
-                        // This displays OK on the guardian website but needs a little modification but for some reason
-                        // to make it display properly here
-                        //const clean = this.domSanitizer.sanitize(SecurityContext.HTML, puzzle.info.instructions.replace(/\n/g, `<br>`));
-                        new UpdateInfo({
-                            instructions: puzzle.info.instructions.replace(/\n/g, `<br>`),
-                            hints: hints
-                        }).exec(puzzleM);
-
-                        new UpdatePublsihOptions({layout: "beginner-table"}).exec(puzzleM);
-                    }
-
-                } else if (params.provider === "independent" || params.provider === "ios") {
-                    new SetGridReferences().exec(puzzleM);
-                    new SetRedirects().exec(puzzleM);
-                    new UpdateInfo({ puzzleDate: params.date, href: response.href }).exec(puzzleM);
-                }
-
-                this.localStorageService.putPuzzle(puzzleM);
-                this.usePuzzle(puzzleM);
-                this.refreshPuzzleList();
-
-                return this.bsActive.value;
-            })
-            .catch(error => {
-                throw error.message ? error.message : error.toString();
-            });
+            result = Promise.reject(`Puzzles from ${params.provider} are not supported`);
         }
 
         return result;
@@ -386,24 +340,6 @@ export class PuzzleManagementService implements IPuzzleManager, IActivePuzzle {
     //#endregion
 
     //#region Private methods
-
-    private parseHintsFromInstructions(instructions: string): string[] {
-        const result: string[] = [];
-        const lines = instructions.split("\n");
-
-        lines.forEach(part => {
-            const matches = /^<(b|strong)>(?<hint>[^<]+?)<\/(b|strong)>/.exec(part);
-
-            if (matches?.groups?.hint) {
-                const hint = matches?.groups?.hint.toString();
-                if (hint.indexOf("TRICKS") === -1) {
-                    result.push(hint);
-                }
-            }
-        });
-
-        return result;
-    }
 
     private refreshPuzzleList() {
         let list = this.localStorageService.listPuzzles();

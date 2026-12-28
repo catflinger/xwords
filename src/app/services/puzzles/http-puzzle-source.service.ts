@@ -14,22 +14,6 @@ abstract class ApiProvisionResponse implements ApiResponse {
     public abstract href: string;
 }
 
-abstract class ApiPuzzleResponse implements ApiResponse {
-    public abstract success: ApiResponseStatus;
-    public abstract message: string;
-    public abstract puzzle: any;
-    public abstract warnings: any;
-    public abstract completionState: string;
-    public abstract href: string;
-}
-
-export interface PuzzleResponse {
-    readonly puzzle: any;
-    readonly warnings: any;
-    readonly completionState: string;
-    readonly href: string;
-}
-
 export interface PuzzleProvisionResponse {
     readonly grid?: any;
     readonly text: string;
@@ -76,39 +60,6 @@ export class HttpPuzzleSourceService {
                 }
             } else {
                 throw "No data returned from server."
-            }
-        });
-    }
-
-    public getPuzzle(params: OpenPuzzleParamters): Promise<PuzzleResponse> {
-        const credentials = this.authService.getCredentials();
-
-        // send some identification criteria, get back a parsed puzzle
-        // no client-side parsing neccessary
-
-        if (!credentials.authenticated) {
-            return Promise.reject(AppResultSymbols.AuthorizationFailure);
-        }
-
-        params.username = credentials.username;
-        params.password = credentials.password;
-        params.sandbox = credentials.sandbox;
-
-        return this.http.post(getApiRoot() + "puzzle/", params)
-        .toPromise()
-        .then((response) => {
-            if (response) {
-                const data: ApiPuzzleResponse = response as ApiPuzzleResponse;
-                
-                if (data.success === ApiResponseStatus.OK) {
-                    return data as PuzzleResponse;
-                } else if (data.success === ApiResponseStatus.authorizationFailure) {
-                    throw AppResultSymbols.AuthorizationFailure;
-                } else {
-                    throw data.message;
-                }
-            } else {
-                throw "No data returned form server."
             }
         });
     }
