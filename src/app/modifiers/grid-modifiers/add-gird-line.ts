@@ -5,11 +5,11 @@ import { SelectGridLine } from './select-grid-line';
 
 export class AddGridLine extends PuzzleModifier {
     constructor(
-        private tension: number,
         private cellIds: string[],
+        private tension: number,
         private color: string,
-        private closed: boolean = false,
-        private selected: boolean = false
+        private closed: boolean,
+        private selected: boolean
     ) {  super(); }
 
     exec(puzzle: IPuzzle) {
@@ -21,7 +21,7 @@ export class AddGridLine extends PuzzleModifier {
                 tension: this.tension,
                 cellIds: [...this.cellIds],
                 closed: this.closed,
-                selected:this.selected,
+                selected: this.selected,
                 thickness: "medium",
                 lineStyle: "solid",
                 lineType: "curved"

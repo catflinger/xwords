@@ -49,7 +49,7 @@ export class GridLinesComponent implements OnInit {
     }
 
     public onAddLine() {
-        this.activePuzzle.updateAndCommit(new AddGridLine(0, [], "blue", true));
+        this.activePuzzle.updateAndCommit(new AddGridLine([], 0.5, "red", false, true));
     }
 
     public onDeleteLine(line: GridLine) {

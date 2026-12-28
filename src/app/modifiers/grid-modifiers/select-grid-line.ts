@@ -12,10 +12,11 @@ export class SelectGridLine extends PuzzleModifier {
         if (puzzle?.grid?.decoration) {
             const lines = puzzle.grid.decoration.lines;
 
+            lines.forEach(line => line.selected = false);
+
             const target = lines.find(line => line.id === this.id);
 
             if (target) {
-                lines.forEach(line => line.selected = false);
                 target.selected = true;
                 new ClearHighlights().exec(puzzle);
                 new HighlightCells(target.cellIds.map(cellId => puzzle.grid.cells.find(c => c.id === cellId))).exec(puzzle);

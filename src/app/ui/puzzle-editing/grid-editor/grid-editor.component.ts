@@ -263,8 +263,8 @@ export class GridEditorComponent implements OnInit, OnDestroy {
                 break;
 
             case "color":
-                let color: string = (cell.shading && cell.shading === this.form.value.shadingColor) ? "" : this.form.value.shadingColor;
-                if (cell.light && color) {
+                if (cell.light) {
+                    let color: string = (cell.shading && cell.shading === this.form.value.shadingColor) ? "" : this.form.value.shadingColor;
                     this.activePuzzle.updateAndCommit(new UpdateCell(cell.id, { shading: color }));
                 }
                 break;

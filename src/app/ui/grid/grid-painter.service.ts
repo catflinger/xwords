@@ -3,7 +3,7 @@ import { GridParameters, GridControlOptions, GridParametersSmall } from '../comm
 import { Grid } from 'src/app/model/puzzle-model/grid';
 import { GridCell } from 'src/app/model/puzzle-model/grid-cell';
 import { GridProperties } from 'src/app/model/puzzle-model/grid-properties';
-import { IGridCell } from 'src/app/model/interfaces';
+import { GridLineThickness, IGridCell } from 'src/app/model/interfaces';
 import { GridLine } from 'src/app/model/puzzle-model/grid-line';
 
 export class GridDisplayInfo {
@@ -358,11 +358,11 @@ export class GridPainterService {
                 } as Point;
             })
 
-            const curvePoints = this.getCurvePoints(cellCentres, gridLineOptionsDefaults);
+            const curvePoints = this.getCurvePoints(cellCentres, line.tension, line.closed);
 
             context.save();
             context.strokeStyle = line.color;
-            context.lineWidth = line.thickness === "medium" ? 4 : 2
+            context.lineWidth = this.thicknessToWidth(line.thickness);
 
             context.beginPath();
             context.moveTo(curvePoints[0].x, curvePoints[0].y);
@@ -373,7 +373,7 @@ export class GridPainterService {
         }
     }
 
-    private getCurvePoints(points: Point[], options: GridLineDisplayOptions): Point[] {
+    private getCurvePoints(points: Point[], tension: number, isClosed: boolean): Point[] {
         let result: Point[] = [];
         const numOfSegments = 16;
 
@@ -382,7 +382,7 @@ export class GridPainterService {
         // numSegments defines the number of strainght lines to draw between each two input points
 
         // the "padded" array contains two extra ponts, one at the start and one at the end
-        const _points = this.padGridLinePoints(points, options);
+        const _points = this.padGridLinePoints(points, isClosed);
 
         // iterate through each of the actual line points (omit the padding at the beginning and end)
         for (let j = 1; j < _points.length - 2; j++) {
@@ -401,13 +401,13 @@ export class GridPainterService {
 
                 // calc tension vectors
                 const t1: Vector = {
-                    x: (end.x - prev.x) * options.tension,
-                    y: (end.y - prev.y) * options.tension
+                    x: (end.x - prev.x) * tension,
+                    y: (end.y - prev.y) * tension
                 }
 
                 const t2: Vector = {
-                    x: (next.x - start.x) * options.tension,
-                    y: (next.y - start.y) * options.tension
+                    x: (next.x - start.x) * tension,
+                    y: (next.y - start.y) * tension
                 }
 
                 // calculate the cardinals
@@ -427,7 +427,7 @@ export class GridPainterService {
         return result;
     }
 
-    private padGridLinePoints(points: Point[], options: GridLineDisplayOptions): Point[] {
+    private padGridLinePoints(points: Point[], closed: boolean): Point[] {
         // clone array so we don't change the original
         let _points: Point[] = points.slice(0);
 
@@ -438,7 +438,7 @@ export class GridPainterService {
 
         // If closed, copy end points to beginning and first points to end
         // If open, duplicate first points to befinning, end points to end
-        if (options.closed) {
+        if (closed) {
             _points.unshift(points[points.length - 1]);
             _points.unshift(points[points.length - 1]);
             _points.push(points[0]);
@@ -449,6 +449,24 @@ export class GridPainterService {
         }
 
         return _points;
+    }
+
+    private thicknessToWidth(thickness: GridLineThickness): number {
+        let result = 0;
+
+        switch (thickness) {
+            case "thin":
+                result = 1;
+                break;
+            case "medium":
+                result = 2;
+                break;
+            case "thick":
+                result = 4;
+                break;
+        }
+
+        return result;
     }
 
 }
