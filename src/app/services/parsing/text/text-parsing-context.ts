@@ -99,7 +99,9 @@ export class ParseContext implements IParseContext {
                 // This is especially prevalent in Azed puzzles that include sample prize-winning clues
                 // in the notes
 
-                isValidClue = new RegExp(clueLetterCountExpression, "i").test(this._clueBuffer.rawText); 
+                // redirect clues (eg "See 2") never have a letter count
+                isValidClue = Clue.isRedirect(this._clueBuffer.clue) ||
+                    new RegExp(clueLetterCountExpression, "i").test(this._clueBuffer.rawText);
             }
 
             if (isValidClue) {

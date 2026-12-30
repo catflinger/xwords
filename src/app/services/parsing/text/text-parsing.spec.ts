@@ -13,6 +13,33 @@ let tokeniser: TokeniserService = new TokeniserService(null);
 
 describe('TextParsing', () => {
     
+    describe('Redirect clues', () => {
+
+        it('should keep a redirect clue, which has no letter count', () => {
+            const rawData = [
+                "ACROSS",
+                "1 Nearly a million missing boxes (6)",
+                "DOWN",
+                "2/17 Muscle and bone damage? (5,2,7)",
+                "17 See 2",
+                "19 End of party (7)",
+            ].join("\n");
+            const service = new TextParsingService(tokeniser, null);
+            const parser = service.parser({ rawData } as any, null);
+            let context = parser.next();
+
+            while (!context.done) {
+                context = parser.next();
+            }
+
+            const result = context.value as IParseContext;
+
+            expect(result.error).toEqual(null);
+            expect(result.clues.map(c => c.caption)).toEqual(["1", "2/17", "17", "19"]);
+            expect(result.clues[2].text).toEqual("See 2");
+        });
+    });
+
     describe('Full Puzzle Test', () => {
 
         beforeEach(() => {
