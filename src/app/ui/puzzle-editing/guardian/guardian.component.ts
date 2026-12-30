@@ -7,9 +7,6 @@ import { AppTrackData } from 'src/app/services/navigation/tracks/app-track-data'
 import { AppStatus, AppService } from '../../general/app.service';
 import { DateTime } from "luxon";
 
-// This page is similar in functionality to the Independent select by date component
-// but from a user perspective the Guardian and Independent puzzles are different
-
 const dateFormat = "DD-MM-yyyy";
 
 @Component({

@@ -8,6 +8,6 @@ export class ParseData {
     // the raw data, probably scraped form a website
     rawData: string = "";
 
-    // what sort of data is it? eg text, guardian, indy etc 
+    // what sort of data is it? eg text, guardian etc 
     clueDataType: string = "text"; 
 }

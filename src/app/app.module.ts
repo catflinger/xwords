@@ -66,7 +66,6 @@ import { PublishGridComponent } from './ui/puzzle-publishing/publish-grid/publis
 import { ColorControlComponent } from './ui/puzzle-publishing/color-control/color-control.component';
 import { PublishLoginComponent } from './ui/puzzle-publishing/publish-login/publish-login.component';
 import { OpenPuzzleComponent } from './ui/puzzle-editing/open-puzzle/open-puzzle.component';
-import { IndyComponent } from './ui/puzzle-editing/indy/indy.component';
 import { GridEditorComponent } from './ui/puzzle-editing/grid-editor/grid-editor.component';
 import { GridStartComponent } from './ui/puzzle-editing/grid-start/grid-start.component';
 import { SpecialComponent } from './ui/puzzle-editing/special/special.component';
@@ -101,7 +100,6 @@ import { PdfDownloadGuideQuipticComponent } from './ui/general/guides/pdf-downlo
 import { createArchiveTrack } from './services/navigation/tracks/create-archive-track';
 import { PdfDownloadGuideComponent } from './ui/general/guides/pdf-download-guide/pdf-download-guide.component';
 import { SerialNumberPipe } from './ui/general/serial-number.pipe';
-import { SerialNumberWarningComponent } from './ui/puzzle-editing/serial-number-warning/serial-number-warning.component';
 import { ExportPuzzleComponent } from './ui/puzzle-editing/export-puzzle/export-puzzle.component';
 import { ImportPuzzleComponent } from './ui/puzzle-editing/import-puzzle/import-puzzle.component';
 import { MycrosswordComponent } from './ui/puzzle-editing/mycrossword/mycrossword.component';
@@ -178,7 +176,6 @@ const tracks: ReadonlyArray<NavTrack> = [
         HtmlAsIsPipe,
 
         InfoPanelComponent,
-        IndyComponent,
 
         JigsawCluesViewComponent,
         JigsawGridViewComponent,
@@ -235,7 +232,6 @@ const tracks: ReadonlyArray<NavTrack> = [
         WordpressIdPipe,
         SerialNumberPipe,
         PdfDownloadGuideComponent,
-        SerialNumberWarningComponent,
         ExportPuzzleComponent,
         ImportPuzzleComponent,
         MycrosswordComponent,

@@ -126,9 +126,6 @@ export class ParseText extends PuzzleModifier {
                 case "cryptic-pdf":
                     this.trySetInfoGuardian(puzzle, lines);
                     break;
-                case "independent":
-                    this.trySetInfoIndy(puzzle, lines);
-                    break;
                 default:
                     // don't know where this text came from, so try all the options
                     // in order of decreasing specificity
@@ -137,8 +134,7 @@ export class ParseText extends PuzzleModifier {
                     this.trySetInfoGuardian(puzzle, lines) ||
                     this.trySetInfoAzed(puzzle, lines) ||
                     this.trySetInfoGemelo(puzzle, lines) ||
-                    this.trySetInfoFT(puzzle, lines) ||
-                    this.trySetInfoIndy(puzzle, lines);
+                    this.trySetInfoFT(puzzle, lines);
                     break;
             }
         }
@@ -331,32 +327,6 @@ export class ParseText extends PuzzleModifier {
                     puzzle.info.provider = "cryptic";
                     result = true;
                 }
-            }
-        }
-        return result;
-    }
-
-    private trySetInfoIndy(puzzle: IPuzzle, lines: readonly string[]): boolean {
-        let result = false;
-
-        //Example: "No. 11,987 by Grecian"
-
-        // The Indy title is quite vague and can be confused with other publications
-        // so only try this if we have tried everything else
-
-        let titleExpression = new RegExp(String.raw`^No\.\s*(?<serialNumber>[0-9,]{5,6})\s+by\s+(?<setter>[A-Za-z ]+)$`);
-
-        for (let line of lines) {
-            let match = titleExpression.exec(line.trim());
-
-            if (match) {
-                let setter = match.groups["setter"].toString();
-                let serialNumber = match.groups["serialNumber"].toString();
-
-                puzzle.info.title = `Independent ${serialNumber} by ${setter}`;
-                puzzle.info.setter = setter;
-                puzzle.info.provider = "independent";
-                result = true;
             }
         }
         return result;

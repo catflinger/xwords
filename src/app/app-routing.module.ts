@@ -10,7 +10,6 @@ import { CreatePuzzleComponent } from './ui/puzzle-editing/create-puzzle/create-
 import { GridEditorComponent } from './ui/puzzle-editing/grid-editor/grid-editor.component';
 import { GridImageComponent } from './ui/puzzle-editing/grid-image/grid-image.component';
 import { GridStartComponent } from './ui/puzzle-editing/grid-start/grid-start.component';
-import { IndyComponent } from './ui/puzzle-editing/indy/indy.component';
 import { LinkErrorComponent } from './ui/puzzle-editing/link-error/link-error.component';
 import { NavErrorComponent } from './ui/puzzle-editing/nav-error/nav-error.component';
 import { OpenPuzzleComponent } from './ui/puzzle-editing/open-puzzle/open-puzzle.component';
@@ -36,7 +35,6 @@ import { GuardianComponent } from './ui/puzzle-editing/guardian/guardian.compone
 import { PdfDownloadGuideAzedComponent } from './ui/general/guides/pdf-download-guide-azed/pdf-download-guide-azed.component';
 import { PdfDownloadGuideQuipticComponent } from './ui/general/guides/pdf-download-guide-quiptic/pdf-download-guide-quiptic.component';
 import { PdfDownloadGuideComponent } from './ui/general/guides/pdf-download-guide/pdf-download-guide.component';
-import { SerialNumberWarningComponent } from './ui/puzzle-editing/serial-number-warning/serial-number-warning.component';
 import { ExportPuzzleComponent } from './ui/puzzle-editing/export-puzzle/export-puzzle.component';
 import { ImportPuzzleComponent } from './ui/puzzle-editing/import-puzzle/import-puzzle.component';
 import { PuzzleInfoFormComponent } from './ui/puzzle-editing/tabbed-dialogs/forms/puzzle-info-form/puzzle-info-form.component';
@@ -65,14 +63,12 @@ const routes: Routes = [
 
     // creating and editing puzzles and grids
     { path: "archive/:provider", component: ArchiveComponent },
-    { path: "indy", component: IndyComponent },
     { path: "guardian", component: GuardianComponent },
     { path: "special", component: SpecialComponent },
     { path: "special-pdf", component: SpecialPdfComponent },
     { path: "special-login", component: SpecialLoginComponent },
     { path: "puzzle-hub", component: PuzzleHubComponent },
     { path: "open-puzzle", component: OpenPuzzleComponent },
-    { path: "serial-number-warning", component: SerialNumberWarningComponent },
     { path: "create-puzzle", component: CreatePuzzleComponent },
     { path: "rename-puzzle", component: PuzzleInfoComponent },
     { path: "special-text", component: SpecialTextComponent },

@@ -82,7 +82,6 @@ export class OpenPuzzleComponent implements OnInit, OnDestroy {
                 this.navService.navigate("parse-mycrossword");
 
             } else {
-                // TO DO: indy and ios still to be locally parsed
                 this.navService.navigate("continue");
             }
         })

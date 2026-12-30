@@ -80,12 +80,7 @@ export class AppComponent implements OnInit, OnDestroy {
         this.activePuzzle.clear();
         this.appService.clear();
 
-        if (provider === "independent" || provider === "ios") {
-            this.navService.gotoRoute(["indy"]);
-
-        } else {
-            this.navService.gotoRoute(["archive", provider]);
-        }
+        this.navService.gotoRoute(["archive", provider]);
     }
 
     public onPdf() {

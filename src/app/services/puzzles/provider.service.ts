@@ -36,12 +36,6 @@ export class ProviderService {
             case "quick-cryptic":
                 result = "Quick Cryptic";
                 break;
-            case "independent":
-                result = "Independent";
-                break;
-            case "ios":
-                result = "Independent on Sunday";
-                break;
             case "everyman":
             case "everyman-pdf":
                 result = "Everyman";

@@ -26,8 +26,6 @@ export type PuzzleProvider =
     //"everyman-pdf" |
     "quiptic" |
     "ft" |
-    "independent" |
-    "ios" |
     "mycrossword-featured" |
     "mycrossword-cryptic" |
     "mycrossword-quick" |

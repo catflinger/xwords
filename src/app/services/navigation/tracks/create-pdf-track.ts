@@ -13,16 +13,6 @@ export const createPdfTrack: NavTrack = {
     start: "pdf-start",
     nodes: [
         {
-            name: "open-puzzle",
-            type: "route",
-            route: "open-puzzle",
-            actions: {
-                "continue": "serial-number-check",
-                "parse": "grid-captions",
-                "error": "error",
-            }
-        },
-        {
             name: "grid-captions",
             type: "process",
             process: "grid-captions",
@@ -38,7 +28,7 @@ export const createPdfTrack: NavTrack = {
                 track: "parseTrack"
             },
             actions: {
-                ok: "serial-number-check",
+                ok: "solver",
                 error: "special-text",
             }
         },
@@ -84,24 +74,6 @@ export const createPdfTrack: NavTrack = {
             route: "/special-text",
             actions: {
                 "parse": "parser",
-                "cancel": "abandon",
-            }
-        },
-        {
-            name: "serial-number-check",
-            type: "process",
-            process: "serial-number-check",
-            actions: {
-                "ok": "solver",
-                "error": "serial-number-warning",
-            }
-        },
-        {
-            name: "serial-number-warning",
-            type: "route",
-            route: "/serial-number-warning",
-            actions: {
-                "ok": "solver",
                 "cancel": "abandon",
             }
         },
