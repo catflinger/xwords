@@ -8,14 +8,14 @@ describe('LinkValidationService', () => {
     beforeEach(() => TestBed.configureTestingModule({}));
 
     it('should be validate empty puzzle', () => {
-        const service: LinkValidationService = TestBed.get(LinkValidationService);
+        const service: LinkValidationService = TestBed.inject(LinkValidationService);
 
         let puzzle = new Puzzle(getEmptyPuzzle());
         expect(service.validatePuzzle(puzzle).length).toEqual(0);
     });
 
     it('should validate a good clue', () => {
-        const service: LinkValidationService = TestBed.get(LinkValidationService);
+        const service: LinkValidationService = TestBed.inject(LinkValidationService);
 
         let puzzleData = getEmptyPuzzle();
         puzzleData.grid = emptyGridData();
@@ -27,7 +27,7 @@ describe('LinkValidationService', () => {
     });
 
     xit('should detect a missing clue number', () => {
-        const service: LinkValidationService = TestBed.get(LinkValidationService);
+        const service: LinkValidationService = TestBed.inject(LinkValidationService);
 
         let puzzleData = getEmptyPuzzle();
         puzzleData.grid = emptyGridData();

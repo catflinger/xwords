@@ -7,12 +7,12 @@ describe('TokeniserService', () => {
     });
 
     it('should be created', () => {
-        const service: TokeniserService = TestBed.get(TokeniserService);
+        const service: TokeniserService = TestBed.inject(TokeniserService);
         expect(service).toBeTruthy();
     });
 
     it('should parse simple text', () => {
-        const service: TokeniserService = TestBed.get(TokeniserService);
+        const service: TokeniserService = TestBed.inject(TokeniserService);
         let tokens = service.parse(testData.simple).tokens;
 
         expect(tokens.length).toEqual(7);
@@ -26,7 +26,7 @@ describe('TokeniserService', () => {
     });
 
     it('should parse with preamble', () => {
-        const service: TokeniserService = TestBed.get(TokeniserService);
+        const service: TokeniserService = TestBed.inject(TokeniserService);
         let tokens = service.parse(testData.simpleWithPreamble).tokens;
 
         expect(tokens.length).toEqual(11);
@@ -38,7 +38,7 @@ describe('TokeniserService', () => {
     });
 
     it('should parse split text', () => {
-        const service: TokeniserService = TestBed.get(TokeniserService);
+        const service: TokeniserService = TestBed.inject(TokeniserService);
         let tokens = service.parse(testData.splitLines).tokens;
 
         expect(tokens.length).toEqual(12);
@@ -58,7 +58,7 @@ describe('TokeniserService', () => {
     });
 
     it('should skip blank lines', () => {
-        const service: TokeniserService = TestBed.get(TokeniserService);
+        const service: TokeniserService = TestBed.inject(TokeniserService);
         let tokens = service.parse(testData.splitLinesWithBlanks).tokens;
 
         expect(tokens.length).toEqual(12);
