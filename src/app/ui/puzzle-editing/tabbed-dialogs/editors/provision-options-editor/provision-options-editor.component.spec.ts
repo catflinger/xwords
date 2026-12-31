@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ProvisionOptionsEditorComponent } from './provision-options-editor.component';
 
@@ -6,7 +6,7 @@ describe('ProvisionOptionsEditorComponent', () => {
   let component: ProvisionOptionsEditorComponent;
   let fixture: ComponentFixture<ProvisionOptionsEditorComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ ProvisionOptionsEditorComponent ]
     })

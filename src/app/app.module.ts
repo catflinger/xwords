@@ -1,4 +1,4 @@
-import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { HttpClient, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
@@ -129,8 +129,7 @@ const tracks: ReadonlyArray<NavTrack> = [
     publishGridTrack,
 ];
 
-@NgModule({
-    declarations: [
+@NgModule({ declarations: [
         AddClueFormComponent,
         AddClueFormComponent,
         AppComponent,
@@ -218,18 +217,14 @@ const tracks: ReadonlyArray<NavTrack> = [
         ClueHintControlComponent,
         GridLinesComponent,
     ],
-    imports: [
-        BrowserModule,
+    bootstrap: [AppComponent], imports: [BrowserModule,
         AppRoutingModule,
         NgbModule,
-        HttpClientModule,
         FormsModule,
         ReactiveFormsModule,
         QuillModule.forRoot(quillGlobalConfig),
         BrowserAnimationsModule,
-        BsDatepickerModule,
-    ],
-    providers: [
+        BsDatepickerModule], providers: [
         HttpClient,
         PuzzleManagementService,
         { provide: IPuzzleManager, useExisting: PuzzleManagementService },
@@ -237,7 +232,6 @@ const tracks: ReadonlyArray<NavTrack> = [
         { provide: NAV_TRACKS, useValue: tracks },
         { provide: NAV_PROCESSOR, useClass: UIProcessService },
         TipInstanceFactory,
-    ],
-    bootstrap: [AppComponent]
-})
+        provideHttpClient(withInterceptorsFromDi()),
+    ] })
 export class AppModule { }

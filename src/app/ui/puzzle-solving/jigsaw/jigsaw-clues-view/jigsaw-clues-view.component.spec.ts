@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { JigsawCluesViewComponent } from './jigsaw-clues-view.component';
 
@@ -6,7 +6,7 @@ describe('JigsawCluesViewComponent', () => {
   let component: JigsawCluesViewComponent;
   let fixture: ComponentFixture<JigsawCluesViewComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ JigsawCluesViewComponent ]
     })
