@@ -76,10 +76,10 @@
                     "builder": "@angular-devkit/build-angular:dev-server",
                     "configurations": {
                         "production": {
-                            "browserTarget": "xwords:build:production"
+                          "buildTarget": "xwords:build:production"
                         },
                         "development": {
-                            "browserTarget": "xwords:build:development"
+                          "buildTarget": "xwords:build:development"
                         }
                     },
                     "defaultConfiguration": "development"
@@ -87,7 +87,7 @@
                 "extract-i18n": {
                     "builder": "@angular-devkit/build-angular:extract-i18n",
                     "options": {
-                        "browserTarget": "xwords:build"
+                      "buildTarget": "xwords:build"
                     }
                 },
                 "test": {
