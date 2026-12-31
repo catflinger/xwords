@@ -6,8 +6,9 @@ import { Subscription } from 'rxjs';
 @Component({
     selector: 'app-clues-start',
     templateUrl: './clues-start.component.html',
-    styleUrls: ['./clues-start.component.css']
-  })
+    styleUrls: ['./clues-start.component.css'],
+    standalone: false
+})
   export class CluesStartComponent implements OnInit, OnDestroy {
 
     private subs: Subscription[] = [];

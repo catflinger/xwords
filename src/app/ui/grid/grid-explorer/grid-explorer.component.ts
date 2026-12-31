@@ -28,6 +28,7 @@ class GridParametersSpotlight implements GridParameters {
     templateUrl: './grid-explorer.component.html',
     styleUrls: ['./grid-explorer.component.css'],
     changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class GridExplorerComponent implements OnInit {
 

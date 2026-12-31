@@ -5,7 +5,8 @@ import { JAnswer } from '../jigsaw-model';
 @Component({
     selector: 'app-jigsaw-clues-view',
     templateUrl: './jigsaw-clues-view.component.html',
-    styleUrls: ['./jigsaw-clues-view.component.css']
+    styleUrls: ['./jigsaw-clues-view.component.css'],
+    standalone: false
 })
 export class JigsawCluesViewComponent implements OnInit, OnDestroy {
     private subs: Subscription[] = [];

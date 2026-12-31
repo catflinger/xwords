@@ -8,7 +8,8 @@ import { AppTrackData } from '../../../services/navigation/tracks/app-track-data
 @Component({
     selector: 'app-publish-complete',
     templateUrl: './publish-complete.component.html',
-    styleUrls: ['./publish-complete.component.css']
+    styleUrls: ['./publish-complete.component.css'],
+    standalone: false
 })
 export class PublishCompleteComponent implements OnInit, OnDestroy {
     public puzzle = null;

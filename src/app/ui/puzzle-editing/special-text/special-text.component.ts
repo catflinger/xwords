@@ -17,6 +17,7 @@ const defaultText: string = "ACROSS\n1 This is an across clue (5)\nDOWN\n2 This 
     templateUrl: './special-text.component.html',
     styleUrls: ['./special-text.component.css'],
     changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class SpecialTextComponent implements OnInit, OnDestroy {
     public puzzle: Puzzle = null;

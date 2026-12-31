@@ -18,11 +18,12 @@ export class ClueTextChunk {
     selector: 'app-clue-text-control',
     templateUrl: './clue-text-control.component.html',
     styleUrls: ['./clue-text-control.component.css'],
-    providers: [    { 
-        provide: NG_VALUE_ACCESSOR,
-        useExisting: forwardRef(() => ClueTextControlComponent),
-        multi: true
-    }],
+    providers: [{
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: forwardRef(() => ClueTextControlComponent),
+            multi: true
+        }],
+    standalone: false
 })
 export class ClueTextControlComponent implements ControlValueAccessor, OnInit {
 

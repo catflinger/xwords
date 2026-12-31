@@ -25,10 +25,11 @@ const defaultValue: ClueEditValue = {
 }
 
 @Component({
-  selector: 'app-add-clue-form',
-  templateUrl: './add-clue-form.component.html',
-  styleUrls: ['./add-clue-form.component.css'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+    selector: 'app-add-clue-form',
+    templateUrl: './add-clue-form.component.html',
+    styleUrls: ['./add-clue-form.component.css'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class AddClueFormComponent extends TabbedDialogFormBase implements OnInit {
     private subs: Subscription[] = [];

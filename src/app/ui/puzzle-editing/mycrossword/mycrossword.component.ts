@@ -7,9 +7,10 @@ import { NavService } from 'src/app/services/navigation/nav.service';
 import { AppTrackData } from 'src/app/services/navigation/tracks/app-track-data';
 
 @Component({
-  selector: 'app-mycrossword',
-  templateUrl: './mycrossword.component.html',
-  styleUrls: ['./mycrossword.component.css']
+    selector: 'app-mycrossword',
+    templateUrl: './mycrossword.component.html',
+    styleUrls: ['./mycrossword.component.css'],
+    standalone: false
 })
 export class MycrosswordComponent implements OnInit {
    public appStatus: AppStatus;

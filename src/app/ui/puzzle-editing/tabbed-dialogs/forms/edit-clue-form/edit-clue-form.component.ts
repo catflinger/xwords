@@ -19,6 +19,7 @@ import { UpdateProvision } from "src/app/modifiers/puzzle-modifiers/update-provi
     templateUrl: './edit-clue-form.component.html',
     styleUrls: ['./edit-clue-form.component.css'],
     changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class EditClueFormComponent extends TabbedDialogFormBase implements OnInit, OnDestroy {
     private subs: Subscription[] = [];

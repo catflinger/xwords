@@ -115,9 +115,10 @@ class WordfinderResult {
 }
 
 @Component({
-  selector: 'app-nina-finder',
-  templateUrl: './nina-finder.component.html',
-  styleUrls: ['./nina-finder.component.css']
+    selector: 'app-nina-finder',
+    templateUrl: './nina-finder.component.html',
+    styleUrls: ['./nina-finder.component.css'],
+    standalone: false
 })
 export class NinaFinderComponent implements OnInit {
     private subs: Subscription[] = [];

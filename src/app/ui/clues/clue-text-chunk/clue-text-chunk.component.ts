@@ -4,7 +4,8 @@ import { ClueTextChunk } from '../clue-text-control/clue-text-control.component'
 @Component({
     selector: 'app-clue-text-chunk',
     templateUrl: './clue-text-chunk.component.html',
-    styleUrls: ['./clue-text-chunk.component.css']
+    styleUrls: ['./clue-text-chunk.component.css'],
+    standalone: false
 })
 export class ClueTextChunkComponent implements OnInit {
     @Input() chunk: ClueTextChunk;

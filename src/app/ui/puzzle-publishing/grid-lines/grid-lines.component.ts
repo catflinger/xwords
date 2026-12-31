@@ -13,7 +13,8 @@ import { IActivePuzzle } from 'src/app/services/puzzles/puzzle-management.servic
     selector: 'app-grid-lines',
     templateUrl: './grid-lines.component.html',
     styleUrls: ['./grid-lines.component.css'],
-    changeDetection: ChangeDetectionStrategy.OnPush
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class GridLinesComponent implements OnInit {
     public puzzle: Puzzle = null;

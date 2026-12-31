@@ -25,7 +25,8 @@ export interface ClueEditValue {
             useExisting: forwardRef(() => ClueEditorControlComponent),
             multi: true
         },
-    ]
+    ],
+    standalone: false
 })
 export class ClueEditorControlComponent implements ControlValueAccessor, OnInit {
     private onChange: any = () => { };

@@ -16,6 +16,7 @@ import { Jigsaw } from '../jigsaw-model';
     templateUrl: './grid-filler.component.html',
     styleUrls: ['./grid-filler.component.css'],
     changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class GridFillerComponent implements OnInit, OnDestroy {
     private subs: Subscription[] = [];

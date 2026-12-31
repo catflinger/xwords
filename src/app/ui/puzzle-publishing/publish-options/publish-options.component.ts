@@ -16,6 +16,7 @@ import { fifteensquaredAnswerStyle, fifteensquaredClueStyle, fifteensquaredDefin
     templateUrl: './publish-options.component.html',
     styleUrls: ['./publish-options.component.css'],
     changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PublishOptionsComponent implements OnInit, OnDestroy {
     public puzzle: Puzzle | null = null;

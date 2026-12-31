@@ -20,6 +20,7 @@ import { ContentGenerator } from 'src/app/services/content-generator/content-gen
     selector: 'app-content-preview',
     templateUrl: './content-preview.component.html',
     styleUrls: ['./content-preview.component.css'],
+    standalone: false
 })
 export class ContentPreviewComponent implements OnInit, AfterViewInit, OnDestroy {
     public puzzle: Puzzle = null;

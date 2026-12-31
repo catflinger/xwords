@@ -11,6 +11,7 @@ import { Subscription } from 'rxjs';
     templateUrl: './clue-text.component.html',
     styleUrls: ['./clue-text.component.css'],
     changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class ClueTextComponent implements OnInit, OnDestroy {
     private subs: Subscription[] = [];

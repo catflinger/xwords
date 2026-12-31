@@ -14,6 +14,7 @@ import { AppTrackData } from '../../../services/navigation/tracks/app-track-data
     templateUrl: './archive.component.html',
     styleUrls: ['./archive.component.css'],
     changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class ArchiveComponent implements OnInit, OnDestroy {
     public appStatus: AppStatus;

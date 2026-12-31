@@ -48,6 +48,7 @@ import { TipKey } from 'src/app/services/common';
     selector: 'app-tip',
     templateUrl: './tip.component.html',
     styleUrls: ['./tip.component.css'],
+    standalone: false
 })
 export class TipComponent implements OnInit, OnDestroy {
     @Input() key: TipKey = "general";

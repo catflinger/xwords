@@ -50,6 +50,7 @@ const gridInputDefaults: GridInput = {
     templateUrl: './grid.component.html',
     styleUrls: ['./grid.component.css'],
     changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class GridComponent implements OnInit, AfterViewInit, OnChanges {
 

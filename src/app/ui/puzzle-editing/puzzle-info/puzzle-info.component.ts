@@ -6,7 +6,8 @@ import { IActivePuzzle } from 'src/app/services/puzzles/puzzle-management.servic
 @Component({
     selector: 'app-puzzle-info',
     templateUrl: './puzzle-info.component.html',
-    styleUrls: ['./puzzle-info.component.css']
+    styleUrls: ['./puzzle-info.component.css'],
+    standalone: false
 })
 export class PuzzleInfoComponent implements OnInit {
 

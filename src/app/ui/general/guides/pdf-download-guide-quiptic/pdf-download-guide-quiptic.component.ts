@@ -3,9 +3,10 @@ import { NavService } from 'src/app/services/navigation/nav.service';
 import { AppTrackData } from 'src/app/services/navigation/tracks/app-track-data';
 
 @Component({
-  selector: 'app-pdf-download-guide-quiptic',
-  templateUrl: './pdf-download-guide-quiptic.component.html',
-  styleUrls: ['./pdf-download-guide-quiptic.component.css']
+    selector: 'app-pdf-download-guide-quiptic',
+    templateUrl: './pdf-download-guide-quiptic.component.html',
+    styleUrls: ['./pdf-download-guide-quiptic.component.css'],
+    standalone: false
 })
 export class PdfDownloadGuideQuipticComponent implements OnInit {
     constructor(

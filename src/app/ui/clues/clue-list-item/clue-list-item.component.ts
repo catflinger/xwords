@@ -13,6 +13,7 @@ export interface ClueListItemOptions {
     templateUrl: './clue-list-item.component.html',
     styleUrls: ['./clue-list-item.component.css'],
     changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class ClueListItemComponent implements OnInit, OnDestroy {
     private subs: Subscription[] = [];

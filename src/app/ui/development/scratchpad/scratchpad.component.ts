@@ -3,10 +3,11 @@ import { UntypedFormBuilder } from '@angular/forms';
 import { Subscription } from 'rxjs';
 
 @Component({
-  selector: 'app-puzzle-scratchpad',
-  templateUrl: './scratchpad.component.html',
-  styleUrls: ['./scratchpad.component.css'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-puzzle-scratchpad',
+    templateUrl: './scratchpad.component.html',
+    styleUrls: ['./scratchpad.component.css'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class ScratchpadComponent implements OnInit, OnDestroy, AfterViewInit {
     private subs: Subscription[] = [];

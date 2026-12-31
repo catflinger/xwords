@@ -7,7 +7,8 @@ import { IActivePuzzle } from 'src/app/services/puzzles/puzzle-management.servic
 @Component({
     selector: 'app-provision-options-editor',
     templateUrl: './provision-options-editor.component.html',
-    styleUrls: ['./provision-options-editor.component.css']
+    styleUrls: ['./provision-options-editor.component.css'],
+    standalone: false
 })
 export class ProvisionOptionsEditorComponent implements OnInit, OnDestroy {
     private subs: Subscription[] = [];

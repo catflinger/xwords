@@ -19,10 +19,11 @@ import { ClueEditSugestion } from 'src/app/services/parsing/validation/clue-numb
 import { SelectClue } from 'src/app/modifiers/clue-modifiers/select-clue';
 
 @Component({
-  selector: 'app-solver',
-  templateUrl: './solver.component.html',
-  styleUrls: ['./solver.component.css'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-solver',
+    templateUrl: './solver.component.html',
+    styleUrls: ['./solver.component.css'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class SolverComponent implements OnInit, OnDestroy {
 

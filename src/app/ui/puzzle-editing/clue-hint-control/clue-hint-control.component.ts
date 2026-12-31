@@ -12,7 +12,8 @@ import { Subscription } from 'rxjs';
             useExisting: forwardRef(() => ClueHintControlComponent),
             multi: true
         },
-    ]
+    ],
+    standalone: false
 })
 export class ClueHintControlComponent implements ControlValueAccessor, OnInit {
     private onChange: any = () => { };

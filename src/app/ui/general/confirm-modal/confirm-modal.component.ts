@@ -4,7 +4,8 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 @Component({
     selector: 'app-confirm-modal',
     templateUrl: './confirm-modal.component.html',
-    styleUrls: ['./confirm-modal.component.css']
+    styleUrls: ['./confirm-modal.component.css'],
+    standalone: false
 })
 export class ConfirmModalComponent implements OnInit {
 

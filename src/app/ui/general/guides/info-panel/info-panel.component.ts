@@ -4,6 +4,7 @@ import { Component, OnInit, Input, ChangeDetectionStrategy, ChangeDetectorRef } 
     selector: 'app-info-panel',
     templateUrl: './info-panel.component.html',
     styleUrls: ['./info-panel.component.css'],
+    standalone: false
 })
 export class InfoPanelComponent {
     @Input() public type = "info";

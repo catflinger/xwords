@@ -9,11 +9,12 @@ import { TextStyle } from 'src/app/model/puzzle-model/text-style';
     templateUrl: './text-style.component.html',
     styleUrls: ['./text-style.component.css'],
     providers: [{
-        provide: NG_VALUE_ACCESSOR,
-        useExisting: forwardRef(() => TextStyleComponent),
-        multi: true
-    }],
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: forwardRef(() => TextStyleComponent),
+            multi: true
+        }],
     changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TextStyleComponent implements OnInit, OnDestroy, ControlValueAccessor {
     public form: UntypedFormGroup;

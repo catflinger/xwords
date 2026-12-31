@@ -14,6 +14,7 @@ import { TabbedDialogFormBase } from '../tabbed-dialog-form-base';
     templateUrl: './remove-clue-form.component.html',
     styleUrls: ['./remove-clue-form.component.css'],
     changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class RemoveClueFormComponent extends TabbedDialogFormBase implements OnInit, OnDestroy {
     private subs: Subscription[] = [];

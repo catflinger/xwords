@@ -36,6 +36,7 @@ const gridInputDefaults: GridInput = {
     templateUrl: './jigsaw-grid-view.component.html',
     styleUrls: ['./jigsaw-grid-view.component.css'],
     changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class JigsawGridViewComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy {
 

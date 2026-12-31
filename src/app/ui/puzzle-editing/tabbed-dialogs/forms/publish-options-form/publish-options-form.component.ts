@@ -14,6 +14,7 @@ import { TabbedDialogFormBase } from '../tabbed-dialog-form-base';
     templateUrl: './publish-options-form.component.html',
     styleUrls: ['./publish-options-form.component.css'],
     changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PublishOptionsFormComponent extends TabbedDialogFormBase implements OnInit, OnDestroy {
     public form: UntypedFormGroup;

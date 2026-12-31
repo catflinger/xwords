@@ -11,6 +11,7 @@ import { TabbedDialogFormBase } from '../tabbed-dialog-form-base';
     templateUrl: './puzzle-info-form.component.html',
     styleUrls: ['./puzzle-info-form.component.css'],
     changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PuzzleInfoFormComponent extends TabbedDialogFormBase implements OnInit, OnDestroy {
     public form: UntypedFormGroup;

@@ -25,7 +25,8 @@ const defaultProvisionOptions: ProvisionOptions = {
             useExisting: forwardRef(() => ProvisionOptionsControlComponent),
             multi: true
         },
-    ]
+    ],
+    standalone: false
 })
 export class ProvisionOptionsControlComponent implements ControlValueAccessor, OnInit {
     private onChange: any = () => { };

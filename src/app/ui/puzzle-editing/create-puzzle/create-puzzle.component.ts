@@ -8,7 +8,8 @@ import { UpdateInfo } from 'src/app//modifiers/puzzle-modifiers/update-info';
 @Component({
     selector: 'app-create-puzzle',
     templateUrl: './create-puzzle.component.html',
-    styleUrls: ['./create-puzzle.component.css']
+    styleUrls: ['./create-puzzle.component.css'],
+    standalone: false
 })
 export class CreatePuzzleComponent implements OnInit {
     public form: UntypedFormGroup;

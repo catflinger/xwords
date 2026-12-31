@@ -13,6 +13,7 @@ import { Puzzle } from 'src/app/model/puzzle-model/puzzle';
     templateUrl: './publish-preview.component.html',
     styleUrls: ['./publish-preview.component.css'],
     changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PublishPreviewComponent implements OnInit, OnDestroy {
     public content: string = null;

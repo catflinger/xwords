@@ -7,7 +7,8 @@ import { IActivePuzzle } from 'src/app/services/puzzles/puzzle-management.servic
 @Component({
     selector: 'app-pdf-download-guide',
     templateUrl: './pdf-download-guide.component.html',
-    styleUrls: ['./pdf-download-guide.component.css']
+    styleUrls: ['./pdf-download-guide.component.css'],
+    standalone: false
 })
 export class PdfDownloadGuideComponent implements OnInit {
 

@@ -9,6 +9,7 @@ import bsCustomFileInput from "bs-custom-file-input";
     selector: 'app-special-pdf',
     templateUrl: './special-pdf.component.html',
     styleUrls: ['./special-pdf.component.css'],
+    standalone: false
 })
 export class SpecialPdfComponent implements OnInit, AfterViewInit {
     public form: UntypedFormGroup;

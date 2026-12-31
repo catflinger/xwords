@@ -20,6 +20,7 @@ import { AppService } from '../../general/app.service';
     templateUrl: './clues-editor.component.html',
     styleUrls: ['./clues-editor.component.css'],
     changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class CluesEditorComponent implements OnInit, OnDestroy {
     private subs: Subscription[] = [];

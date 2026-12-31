@@ -8,7 +8,8 @@ import { AppTrackData } from 'src/app/services/navigation/tracks/app-track-data'
 @Component({
     selector: 'app-nav-error',
     templateUrl: './nav-error.component.html',
-    styleUrls: ['./nav-error.component.css']
+    styleUrls: ['./nav-error.component.css'],
+    standalone: false
 })
 export class NavErrorComponent implements OnInit, OnDestroy {
     public localError: string = null;

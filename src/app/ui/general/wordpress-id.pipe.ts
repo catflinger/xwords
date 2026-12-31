@@ -1,7 +1,8 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-  name: 'wordpressId'
+    name: 'wordpressId',
+    standalone: false
 })
 export class WordpressIdPipe implements PipeTransform {
 

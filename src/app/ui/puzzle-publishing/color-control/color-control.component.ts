@@ -12,11 +12,12 @@ class ColorPickerOption {
     templateUrl: './color-control.component.html',
     styleUrls: ['./color-control.component.css'],
     providers: [{
-        provide: NG_VALUE_ACCESSOR,
-        useExisting: forwardRef(() => ColorControlComponent),
-        multi: true
-    }],
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: forwardRef(() => ColorControlComponent),
+            multi: true
+        }],
     changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class ColorControlComponent implements ControlValueAccessor, OnInit {
     private propagateChange = (_: any) => { };

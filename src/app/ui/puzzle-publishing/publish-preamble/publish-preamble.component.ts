@@ -17,6 +17,7 @@ import { Puzzle } from 'src/app/model/puzzle-model/puzzle';
     templateUrl: './publish-preamble.component.html',
     styleUrls: ['./publish-preamble.component.css'],
     changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PublishPreambleComponent implements OnInit {
     public puzzle: Puzzle | null = null;

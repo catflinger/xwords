@@ -12,7 +12,8 @@ const dateFormat = "DD-MM-yyyy";
 @Component({
     selector: 'app-guardian',
     templateUrl: './guardian.component.html',
-    styleUrls: ['./guardian.component.css']
+    styleUrls: ['./guardian.component.css'],
+    standalone: false
 })
 export class GuardianComponent implements OnInit, OnDestroy {
     public appStatus: AppStatus;

@@ -13,7 +13,8 @@ import { DateTime } from "luxon";
 @Component({
     selector: 'app-export-puzzle',
     templateUrl: './export-puzzle.component.html',
-    styleUrls: ['./export-puzzle.component.css']
+    styleUrls: ['./export-puzzle.component.css'],
+    standalone: false
 })
 export class ExportPuzzleComponent implements OnInit {
     public puzzle: Puzzle = null;

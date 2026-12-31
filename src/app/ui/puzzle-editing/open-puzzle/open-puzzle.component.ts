@@ -9,9 +9,10 @@ import { NavService } from '../../../services/navigation/nav.service';
 import { AppTrackData } from '../../../services/navigation/tracks/app-track-data';
 
 @Component({
-  selector: 'app-open-puzzle',
-  templateUrl: './open-puzzle.component.html',
-  styleUrls: ['./open-puzzle.component.css']
+    selector: 'app-open-puzzle',
+    templateUrl: './open-puzzle.component.html',
+    styleUrls: ['./open-puzzle.component.css'],
+    standalone: false
 })
 export class OpenPuzzleComponent implements OnInit, OnDestroy {
     public credentials: Credentials;

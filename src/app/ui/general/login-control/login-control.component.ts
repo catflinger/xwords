@@ -16,7 +16,8 @@ export interface LoginControlOptions {
 @Component({
     selector: 'app-login-control',
     templateUrl: './login-control.component.html',
-    styleUrls: ['./login-control.component.css']
+    styleUrls: ['./login-control.component.css'],
+    standalone: false
 })
 export class LoginControlComponent implements OnInit, OnDestroy {
     public form: UntypedFormGroup;

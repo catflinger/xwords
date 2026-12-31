@@ -19,7 +19,8 @@ export type PublishActions = "nothing" | "upload" | "publish" | "copy-post" | "c
 @Component({
     selector: 'app-publish',
     templateUrl: './publish.component.html',
-    styleUrls: ['./publish.component.css']
+    styleUrls: ['./publish.component.css'],
+    standalone: false
 })
 export class PublishComponent implements OnInit, OnDestroy {
     public puzzle: Puzzle = null;

@@ -8,9 +8,10 @@ import { AppSettingsService } from 'src/app/services/app/app-settings.service';
 import { UIResult } from '../../common';
 
 @Component({
-  selector: 'app-special-login',
-  templateUrl: './special-login.component.html',
-  styleUrls: ['./special-login.component.css']
+    selector: 'app-special-login',
+    templateUrl: './special-login.component.html',
+    styleUrls: ['./special-login.component.css'],
+    standalone: false
 })
 export class SpecialLoginComponent implements OnInit {
     public preview: string = "";

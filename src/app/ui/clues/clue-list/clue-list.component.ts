@@ -12,6 +12,7 @@ import { AppSettings } from 'src/app/services/common';
     templateUrl: './clue-list.component.html',
     styleUrls: ['./clue-list.component.css'],
     changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class ClueListComponent implements OnInit, OnDestroy {
     @Input() public direction: Direction;

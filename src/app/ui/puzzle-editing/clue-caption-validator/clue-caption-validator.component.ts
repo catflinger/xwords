@@ -13,7 +13,8 @@ import { IActivePuzzle } from 'src/app/services/puzzles/puzzle-management.servic
     selector: 'app-clue-caption-validator',
     templateUrl: './clue-caption-validator.component.html',
     styleUrls: ['./clue-caption-validator.component.css'],
-    changeDetection: ChangeDetectionStrategy.OnPush
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class ClueCaptionValidatorComponent implements OnInit, OnDestroy {
     private subs: Subscription[] = [];

@@ -40,6 +40,7 @@ type ToolType = "grid" | "text" | "color" | "properties" | "captions" | "cells" 
     templateUrl: './grid-editor.component.html',
     styleUrls: ['./grid-editor.component.css'],
     changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class GridEditorComponent implements OnInit, OnDestroy {
     public puzzle: Puzzle | null = null;

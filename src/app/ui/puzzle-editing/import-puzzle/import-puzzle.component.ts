@@ -8,9 +8,10 @@ import { PuzzleManagementService } from 'src/app/services/puzzles/puzzle-managem
 import { Puzzle } from 'src/app/model/puzzle-model/puzzle';
 
 @Component({
-  selector: 'app-import-puzzle',
-  templateUrl: './import-puzzle.component.html',
-  styleUrls: ['./import-puzzle.component.css']
+    selector: 'app-import-puzzle',
+    templateUrl: './import-puzzle.component.html',
+    styleUrls: ['./import-puzzle.component.css'],
+    standalone: false
 })
 export class ImportPuzzleComponent implements OnInit {
     public form: UntypedFormGroup;

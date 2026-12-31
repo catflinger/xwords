@@ -18,7 +18,8 @@ import { cssColorNameFromValue} from "../../puzzle-publishing/color-control/colo
     selector: 'app-publish-grid',
     templateUrl: './publish-grid.component.html',
     styleUrls: ['./publish-grid.component.css'],
-    changeDetection: ChangeDetectionStrategy.OnPush
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PublishGridComponent implements OnInit {
     public puzzle: Puzzle | null = null;

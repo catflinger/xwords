@@ -19,7 +19,8 @@ import { AppService } from '../../general/app.service';
     selector: 'app-puzzle-hub',
     templateUrl: './puzzle-hub.component.html',
     styleUrls: ['./puzzle-hub.component.css'],
-    changeDetection:ChangeDetectionStrategy.OnPush,
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PuzzleHubComponent implements OnInit, OnDestroy {
     private subs: Subscription[] = [];

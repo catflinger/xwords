@@ -18,6 +18,7 @@ import { PuzzleDialogComponent } from '../../puzzle-editing/tabbed-dialogs/puzzl
     templateUrl: './blogger.component.html',
     styleUrls: ['./blogger.component.css'],
     changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class BloggerComponent implements OnInit, OnDestroy {
     public puzzle: Puzzle = null;

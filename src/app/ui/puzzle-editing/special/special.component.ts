@@ -8,7 +8,8 @@ import { UpdateInfo } from 'src/app//modifiers/puzzle-modifiers/update-info';
 @Component({
     selector: 'app-special',
     templateUrl: './special.component.html',
-    styleUrls: ['./special.component.css']
+    styleUrls: ['./special.component.css'],
+    standalone: false
 })
 export class SpecialComponent implements OnInit {
 

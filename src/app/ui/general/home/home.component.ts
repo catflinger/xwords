@@ -18,6 +18,7 @@ import { ConfirmModalComponent } from '../confirm-modal/confirm-modal.component'
     templateUrl: './home.component.html',
     styleUrls: ['./home.component.css'],
     changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class HomeComponent implements OnInit, OnDestroy {
     public puzzleList: IPuzzleSummary[] = [];

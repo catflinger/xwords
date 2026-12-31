@@ -16,9 +16,10 @@ import { SetGridReferences } from 'src/app/modifiers/clue-modifiers/set-grid-ref
 import { SetRedirects } from 'src/app/modifiers/clue-modifiers/set-redirects';
 
 @Component({
-  selector: 'app-clue-edit-list',
-  templateUrl: './clue-edit-list.component.html',
-  styleUrls: ['./clue-edit-list.component.css']
+    selector: 'app-clue-edit-list',
+    templateUrl: './clue-edit-list.component.html',
+    styleUrls: ['./clue-edit-list.component.css'],
+    standalone: false
 })
 export class ClueEditListComponent implements OnInit {
     private subs: Subscription[] = [];

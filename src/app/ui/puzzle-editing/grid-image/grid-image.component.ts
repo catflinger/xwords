@@ -11,10 +11,11 @@ import { GridComponent } from '../../grid/grid/grid.component';
 import { debounceTime } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-grid-image',
-  templateUrl: './grid-image.component.html',
-  styleUrls: ['./grid-image.component.css'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-grid-image',
+    templateUrl: './grid-image.component.html',
+    styleUrls: ['./grid-image.component.css'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class GridImageComponent implements OnInit, OnDestroy {
     public puzzle: Puzzle = null;

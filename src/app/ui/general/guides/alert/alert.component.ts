@@ -7,6 +7,7 @@ import { Subscription } from 'rxjs';
     templateUrl: './alert.component.html',
     styleUrls: ['./alert.component.css'],
     changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class AlertComponent implements OnInit, OnDestroy {
     public appStatus: AppStatus;

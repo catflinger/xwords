@@ -16,7 +16,8 @@ import { SetGridCaptions } from 'src/app/modifiers/grid-modifiers/set-grid-capti
 @Component({
     selector: 'app-grid-start',
     templateUrl: './grid-start.component.html',
-    styleUrls: ['./grid-start.component.css']
+    styleUrls: ['./grid-start.component.css'],
+    standalone: false
 })
 export class GridStartComponent implements OnInit, OnDestroy {
     public readonly minCellsAcross = 1;

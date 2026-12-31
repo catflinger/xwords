@@ -35,6 +35,7 @@ class AnswerTextChunk {
     templateUrl: './clue-annotator-form.component.html',
     styleUrls: ['./clue-annotator-form.component.css'],
     changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class ClueAnnotatorFormComponent extends TabbedDialogFormBase implements OnInit, AfterViewInit, OnDestroy {
 

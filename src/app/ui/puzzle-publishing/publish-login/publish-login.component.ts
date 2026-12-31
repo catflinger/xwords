@@ -11,7 +11,8 @@ import { AppTrackData } from '../../../services/navigation/tracks/app-track-data
 @Component({
     selector: 'app-publish-login',
     templateUrl: './publish-login.component.html',
-    styleUrls: ['./publish-login.component.css']
+    styleUrls: ['./publish-login.component.css'],
+    standalone: false
 })
 export class PublishLoginComponent implements OnInit {
     private subs: Subscription[] = [];

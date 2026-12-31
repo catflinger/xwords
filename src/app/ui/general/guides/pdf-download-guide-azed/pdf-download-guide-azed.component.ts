@@ -3,9 +3,10 @@ import { NavService } from 'src/app/services/navigation/nav.service';
 import { AppTrackData } from 'src/app/services/navigation/tracks/app-track-data';
 
 @Component({
-  selector: 'app-pdf-download-guide-azed',
-  templateUrl: './pdf-download-guide-azed.component.html',
-  styleUrls: ['./pdf-download-guide-azed.component.css']
+    selector: 'app-pdf-download-guide-azed',
+    templateUrl: './pdf-download-guide-azed.component.html',
+    styleUrls: ['./pdf-download-guide-azed.component.css'],
+    standalone: false
 })
 export class PdfDownloadGuideAzedComponent implements OnInit {
     constructor(

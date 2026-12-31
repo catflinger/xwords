@@ -4,9 +4,10 @@ import { Subscription } from 'rxjs';
 import { IActivePuzzle } from 'src/app/services/puzzles/puzzle-management.service';
 
 @Component({
-  selector: 'app-puzzle-dialog',
-  templateUrl: './puzzle-dialog.component.html',
-  styleUrls: ['./puzzle-dialog.component.css']
+    selector: 'app-puzzle-dialog',
+    templateUrl: './puzzle-dialog.component.html',
+    styleUrls: ['./puzzle-dialog.component.css'],
+    standalone: false
 })
 export class PuzzleDialogComponent implements OnInit {
     @Output() close = new EventEmitter<void>();

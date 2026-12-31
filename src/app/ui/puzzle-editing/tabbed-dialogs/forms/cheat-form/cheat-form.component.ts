@@ -9,7 +9,8 @@ import { TabbedDialogFormBase } from '../tabbed-dialog-form-base';
 @Component({
     selector: 'app-cheat-form',
     templateUrl: './cheat-form.component.html',
-    styleUrls: ['./cheat-form.component.css']
+    styleUrls: ['./cheat-form.component.css'],
+    standalone: false
 })
 export class CheatFormComponent extends TabbedDialogFormBase implements OnDestroy {
     

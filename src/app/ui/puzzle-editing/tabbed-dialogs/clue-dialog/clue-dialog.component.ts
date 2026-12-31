@@ -16,6 +16,7 @@ export interface IClueEditorForm {
     templateUrl: './clue-dialog.component.html',
     styleUrls: ['./clue-dialog.component.css'],
     changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class ClueDialogComponent implements OnInit, OnDestroy {
     @Output() close = new EventEmitter<void>();

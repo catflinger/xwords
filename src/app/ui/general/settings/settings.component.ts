@@ -11,7 +11,8 @@ import { AuthService } from 'src/app/services/app/auth.service';
 @Component({
     selector: 'app-settings',
     templateUrl: './settings.component.html',
-    styleUrls: ['./settings.component.css']
+    styleUrls: ['./settings.component.css'],
+    standalone: false
 })
 export class SettingsComponent implements OnInit, OnDestroy {
     public settings: AppSettings;

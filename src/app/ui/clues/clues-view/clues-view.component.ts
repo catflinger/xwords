@@ -13,7 +13,8 @@ import { Clue } from 'src/app/model/puzzle-model/clue';
 @Component({
     selector: 'app-clues-view',
     templateUrl: './clues-view.component.html',
-    styleUrls: ['./clues-view.component.css']
+    styleUrls: ['./clues-view.component.css'],
+    standalone: false
 })
 export class CluesViewComponent implements OnInit, OnDestroy {
     private subs: Subscription[] = [];

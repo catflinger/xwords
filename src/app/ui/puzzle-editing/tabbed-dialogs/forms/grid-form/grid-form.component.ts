@@ -20,6 +20,7 @@ import { SetGridReferences } from 'src/app/modifiers/clue-modifiers/set-grid-ref
     templateUrl: './grid-form.component.html',
     styleUrls: ['./grid-form.component.css'],
     changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class GridFormComponent extends TabbedDialogFormBase implements OnInit, OnDestroy {
     private subs: Subscription[] = [];
