@@ -1,5 +1,5 @@
 import { Component, OnInit, forwardRef, Input, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
-import { ControlValueAccessor, FormBuilder, FormGroup, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { ControlValueAccessor, UntypedFormBuilder, UntypedFormGroup, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { cssNamedColors } from "./colors";
 
 class ColorPickerOption {
@@ -21,10 +21,10 @@ class ColorPickerOption {
 export class ColorControlComponent implements ControlValueAccessor, OnInit {
     private propagateChange = (_: any) => { };
     public options: ColorPickerOption[];
-    public form: FormGroup;
+    public form: UntypedFormGroup;
 
     constructor(
-        private fb: FormBuilder,
+        private fb: UntypedFormBuilder,
         private detRef: ChangeDetectorRef
     ) {
         this.options = cssNamedColors;

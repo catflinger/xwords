@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { PuzzleProvider } from 'src/app/model/interfaces';
 import { NavService } from 'src/app/services/navigation/nav.service';
@@ -16,7 +16,7 @@ const dateFormat = "DD-MM-yyyy";
 })
 export class GuardianComponent implements OnInit, OnDestroy {
     public appStatus: AppStatus;
-    public form: FormGroup;
+    public form: UntypedFormGroup;
     public readonly today: Date;
     public daysDisabled: number[] = [];
 
@@ -25,7 +25,7 @@ export class GuardianComponent implements OnInit, OnDestroy {
     constructor(
         private navService: NavService<AppTrackData>,
         private appService: AppService,
-        private formBuilder: FormBuilder,
+        private formBuilder: UntypedFormBuilder,
         //private route: ActivatedRoute,
     ) { }
 

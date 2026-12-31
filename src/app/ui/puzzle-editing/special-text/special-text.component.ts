@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy, Provider, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { AppService } from '../../general/app.service';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { Puzzle } from 'src/app/model/puzzle-model/puzzle';
 import { IActivePuzzle, IPuzzleManager } from 'src/app/services/puzzles/puzzle-management.service';
 import { NavService } from '../../../services/navigation/nav.service';
@@ -21,7 +21,7 @@ const defaultText: string = "ACROSS\n1 This is an across clue (5)\nDOWN\n2 This 
 export class SpecialTextComponent implements OnInit, OnDestroy {
     public puzzle: Puzzle = null;
     private subs: Subscription[] = [];
-    public form: FormGroup;
+    public form: UntypedFormGroup;
     public parseError: ITextParsingError = null;
 
     constructor(
@@ -29,7 +29,7 @@ export class SpecialTextComponent implements OnInit, OnDestroy {
         private appService: AppService,
         private activePuzzle: IActivePuzzle,
         private puzzleManager: IPuzzleManager,
-        private fb: FormBuilder,
+        private fb: UntypedFormBuilder,
         private changeRef: ChangeDetectorRef,
     ) { }
 

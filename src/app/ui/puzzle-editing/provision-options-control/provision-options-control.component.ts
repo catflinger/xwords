@@ -1,5 +1,5 @@
 import { Component, forwardRef, OnInit } from '@angular/core';
-import { ControlValueAccessor, FormBuilder, FormGroup, NG_VALUE_ACCESSOR, Validators } from '@angular/forms';
+import { ControlValueAccessor, UntypedFormBuilder, UntypedFormGroup, NG_VALUE_ACCESSOR, Validators } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { CaptionStyle } from 'src/app/model/interfaces';
 
@@ -32,10 +32,10 @@ export class ProvisionOptionsControlComponent implements ControlValueAccessor, O
     private onTouched: any = () => { };
     private subs: Subscription[] = [];
 
-    public form: FormGroup;
+    public form: UntypedFormGroup;
 
     constructor(
-        private fb: FormBuilder,
+        private fb: UntypedFormBuilder,
     ) { }
 
 

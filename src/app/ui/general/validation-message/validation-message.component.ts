@@ -1,5 +1,5 @@
 import { Component, OnInit, Input } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 
 @Component({
     selector: 'app-validation-message',
@@ -7,7 +7,7 @@ import { FormControl } from '@angular/forms';
     styleUrls: ['./validation-message.component.css'],
 })
 export class ValidationMessageComponent implements OnInit {
-    @Input() control: FormControl;
+    @Input() control: UntypedFormControl;
     constructor() { }
 
     ngOnInit() {

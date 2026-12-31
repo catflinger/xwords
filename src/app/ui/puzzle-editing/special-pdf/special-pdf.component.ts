@@ -1,5 +1,5 @@
 import { Component, OnInit, AfterViewInit } from '@angular/core';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import { AppService } from '../../general/app.service';
 import { NavService } from '../../../services/navigation/nav.service';
 import { AppTrackData } from '../../../services/navigation/tracks/app-track-data';
@@ -11,14 +11,14 @@ import bsCustomFileInput from "bs-custom-file-input";
     styleUrls: ['./special-pdf.component.css'],
 })
 export class SpecialPdfComponent implements OnInit, AfterViewInit {
-    public form: FormGroup;
+    public form: UntypedFormGroup;
 
     private content: string = null;
 
     constructor(
         private navService: NavService<AppTrackData>,
         private appService: AppService,
-        private formBuilder: FormBuilder,
+        private formBuilder: UntypedFormBuilder,
     ) { 
     }
 

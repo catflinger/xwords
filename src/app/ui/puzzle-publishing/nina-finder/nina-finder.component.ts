@@ -15,7 +15,7 @@ import { SpotRow } from 'src/app/modifiers/grid-modifiers/spot-row';
 import { SpotColumn } from 'src/app/modifiers/grid-modifiers/spot-column';
 import { PuzzleModifier } from 'src/app/modifiers/puzzle-modifier';
 import { SpotDiagonalUp } from 'src/app/modifiers/grid-modifiers/spot-diagonal-up';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { SpotDiagonalDown } from 'src/app/modifiers/grid-modifiers/spot-diagonal-down';
 import { HighlightCells } from 'src/app/modifiers/grid-modifiers/highlight-cells';
 import { Clear } from 'src/app/modifiers/puzzle-modifiers/clear';
@@ -144,8 +144,8 @@ export class NinaFinderComponent implements OnInit {
 
     public activePanel: string = "letterPanel";
 
-    public form: FormGroup;
-    public wordfinderForm: FormGroup;
+    public form: UntypedFormGroup;
+    public wordfinderForm: UntypedFormGroup;
 
     public wordsFound: WordfinderResult[] = [];
 
@@ -154,7 +154,7 @@ export class NinaFinderComponent implements OnInit {
         private appService: AppService,
         private activePuzzle: IActivePuzzle,
         private scratchpad: ScratchpadService,
-        private formBuilder: FormBuilder,
+        private formBuilder: UntypedFormBuilder,
     ) {
         this.clearPangramCounter();
 

@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { AppSettingsService } from 'src/app/services/app/app-settings.service';
-import { FormBuilder, FormGroup, FormControl, FormArray } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, UntypedFormControl, FormArray } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { AppService } from 'src/app/ui/general/app.service';
 import { AppSettings, BooleanSettingsGroupKey, EditorMode, editorModes } from 'src/app/services/common';
@@ -17,7 +17,7 @@ export class SettingsComponent implements OnInit, OnDestroy {
     public settings: AppSettings;
 
     private subs: Subscription[] = [];
-    public form: FormGroup;
+    public form: UntypedFormGroup;
     public editorModes: ReadonlyArray<EditorMode> = editorModes;
 
     constructor(
@@ -25,7 +25,7 @@ export class SettingsComponent implements OnInit, OnDestroy {
         private appService: AppService,
         private settingsService: AppSettingsService,
         private authService: AuthService,
-        private formBuilder: FormBuilder,
+        private formBuilder: UntypedFormBuilder,
     ) { }
 
     ngOnInit() {
@@ -41,11 +41,11 @@ export class SettingsComponent implements OnInit, OnDestroy {
         });
 
         Object.keys(this.settings.general).forEach(key => {
-            (this.form.controls["general"] as FormGroup).addControl(key, new FormControl(this.settings.general[key].enabled));
+            (this.form.controls["general"] as UntypedFormGroup).addControl(key, new UntypedFormControl(this.settings.general[key].enabled));
         });
 
         Object.keys(this.settings.tips).forEach(key => {
-            (this.form.controls["tips"] as FormGroup).addControl(key, new FormControl(this.settings.tips[key].enabled));
+            (this.form.controls["tips"] as UntypedFormGroup).addControl(key, new UntypedFormControl(this.settings.tips[key].enabled));
         });
 
         this.subs.push(this.settingsService.observe().subscribe(settings => {
@@ -58,11 +58,11 @@ export class SettingsComponent implements OnInit, OnDestroy {
             });
 
             Object.keys(this.settings.general).forEach(key => {
-                (this.form.get("general") as FormGroup).controls[key].patchValue(settings.general[key].enabled);
+                (this.form.get("general") as UntypedFormGroup).controls[key].patchValue(settings.general[key].enabled);
             });
 
             Object.keys(this.settings.tips).forEach(key => {
-                (this.form.get("tips") as FormGroup).controls[key].patchValue(settings.tips[key].enabled);
+                (this.form.get("tips") as UntypedFormGroup).controls[key].patchValue(settings.tips[key].enabled);
             });
         }));
 
@@ -112,7 +112,7 @@ export class SettingsComponent implements OnInit, OnDestroy {
     private getChanges(groupKey: BooleanSettingsGroupKey): any {
         let result = {};
 
-        Object.keys((this.form.controls[groupKey] as FormGroup).controls).forEach(key => {
+        Object.keys((this.form.controls[groupKey] as UntypedFormGroup).controls).forEach(key => {
             result[key] = { enabled: this.form.value[groupKey][key] };
         });
         return result;

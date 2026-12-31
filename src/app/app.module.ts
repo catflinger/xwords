@@ -137,9 +137,7 @@ const tracks: ReadonlyArray<NavTrack> = [
         AlertComponent,
         AddClueFormComponent,
         ArchiveComponent,
-
         BloggerComponent,
-
         ClueDialogComponent,
         ClueEditorControlComponent,
         ClueTextControlComponent,
@@ -153,15 +151,12 @@ const tracks: ReadonlyArray<NavTrack> = [
         ClueEditListComponent,
         CluesViewComponent,
         ClueCaptionValidatorComponent,
-
         CheatFormComponent,
         ContentPreviewComponent,
         ColorControlComponent,
         ConfirmModalComponent,
         CreatePuzzleComponent,
-
         EditClueFormComponent,
-
         GridComponent,
         GridFormComponent,
         GridEditorComponent,
@@ -171,29 +166,21 @@ const tracks: ReadonlyArray<NavTrack> = [
         GridViewComponent,
         GridExplorerComponent,
         GuardianComponent,
-
         HomeComponent,
         HtmlAsIsPipe,
-
         InfoPanelComponent,
-
         JigsawCluesViewComponent,
         JigsawGridViewComponent,
-
         LoginComponent,
         LoginControlComponent,
         LinkErrorComponent,
-
         NavErrorComponent,
         NinaFinderComponent,
-
         OpenPuzzleComponent,
-
         ParseResultComponent,
         ParseErrorHintComponent,
         PdfDownloadGuideAzedComponent,
         PdfDownloadGuideQuipticComponent,
-
         PublishComponent,
         PublishOptionsComponent,
         PublishOptionsFormComponent,
@@ -202,19 +189,15 @@ const tracks: ReadonlyArray<NavTrack> = [
         PublishGridComponent,
         PublishLoginComponent,
         PublishPreviewComponent,
-
         PuzzleInfoComponent,
         PuzzleInfoFormComponent,
         PuzzleHubComponent,
         PuzzleDialogComponent,
         PuzzleInfoFormComponent,
-
         ProviderPipe,
         ProvisionOptionsControlComponent,
         ProvisionOptionsEditorComponent,
-
         RemoveClueFormComponent,
-
         SettingsComponent,
         SolverComponent,
         SpecialComponent,
@@ -222,13 +205,10 @@ const tracks: ReadonlyArray<NavTrack> = [
         SpecialTextComponent,
         SpecialLoginComponent,
         ScratchpadComponent,
-
         TipComponent,
         TextStyleComponent,
-
         ValidationMessageComponent,
         ValidatePuzzleComponent,
-
         WordpressIdPipe,
         SerialNumberPipe,
         PdfDownloadGuideComponent,
@@ -257,11 +237,6 @@ const tracks: ReadonlyArray<NavTrack> = [
         { provide: NAV_TRACKS, useValue: tracks },
         { provide: NAV_PROCESSOR, useClass: UIProcessService },
         TipInstanceFactory,
-    ],
-    entryComponents: [
-        ClueAnnotatorFormComponent,
-        ConfirmModalComponent,
-        EditClueFormComponent,
     ],
     bootstrap: [AppComponent]
 })

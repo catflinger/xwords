@@ -9,7 +9,7 @@ import { RenumberGid } from 'src/app/modifiers/grid-modifiers/renumber-grid';
 import { ClueDialogService } from '../../clue-dialog.service';
 import { BarClickEvent } from 'src/app/ui/grid/grid/grid.component';
 import { TabbedDialogFormBase } from '../tabbed-dialog-form-base';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { UpdateGridProperties } from 'src/app/modifiers/grid-modifiers/updare-grid-properties';
 import { UpdatePublsihOptions } from 'src/app/modifiers/publish-options-modifiers/update-publish-options';
 import { SetGridCaptions } from 'src/app/modifiers/grid-modifiers/set-grid-captions';
@@ -25,7 +25,7 @@ export class GridFormComponent extends TabbedDialogFormBase implements OnInit, O
     private subs: Subscription[] = [];
     private puzzle: Puzzle;
     
-    public form: FormGroup;
+    public form: UntypedFormGroup;
 
    @Output() dirty = new EventEmitter<void>();
 
@@ -33,7 +33,7 @@ export class GridFormComponent extends TabbedDialogFormBase implements OnInit, O
         editorService: ClueDialogService,
         private activePuzzle:IActivePuzzle,
         private changeRef: ChangeDetectorRef,
-        private fb: FormBuilder,
+        private fb: UntypedFormBuilder,
     ) { 
         super(editorService)
     }

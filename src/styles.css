@@ -1,4 +1,11 @@
 /* You can add global styles to this file, and also import other style files */
+
+/* ngx-quill makes the editor inline-block, which shrinks it to fit its content.
+   :not([hidden]) gives this rule priority over the library's own. */
+quill-editor:not([hidden]) {
+    display: block;
+}
+
 .nopad .ql-editor {
     padding: 0 !important;
 }

@@ -11,7 +11,7 @@ import { AppTrackData } from '../../../services/navigation/tracks/app-track-data
 import { GridComponent } from '../../grid/grid/grid.component';
 import { Clear } from 'src/app/modifiers/puzzle-modifiers/clear';
 import { distinct, filter, map, toArray } from 'rxjs/operators';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { cssColorNameFromValue} from "../../puzzle-publishing/color-control/colors";
 
 @Component({
@@ -24,7 +24,7 @@ export class PublishGridComponent implements OnInit {
     public puzzle: Puzzle | null = null;
     private subs: Subscription[] = [];
     public colorsUsed: string[] = [];
-    public form: FormGroup;
+    public form: UntypedFormGroup;
     public cssColorNameFromValue = cssColorNameFromValue;
 
     @ViewChild(GridComponent, { static: false })
@@ -34,7 +34,7 @@ export class PublishGridComponent implements OnInit {
         private navService: NavService<AppTrackData>,
         private appService: AppService,
         private activePuzzle: IActivePuzzle,
-        private fromBuilder: FormBuilder,
+        private fromBuilder: UntypedFormBuilder,
         private changeRef: ChangeDetectorRef,
     ) {
         this.form = this.fromBuilder.group({ color: "#ffebcd"});

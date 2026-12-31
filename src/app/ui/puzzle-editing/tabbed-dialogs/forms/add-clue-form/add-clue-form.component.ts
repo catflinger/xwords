@@ -2,7 +2,7 @@ import { Component, OnInit, Output, EventEmitter, ChangeDetectorRef, SimpleChang
 import { Subscription } from 'rxjs';
 import { Puzzle } from 'src/app/model/puzzle-model/puzzle';
 import { IActivePuzzle } from 'src/app/services/puzzles/puzzle-management.service';
-import { FormGroup, FormBuilder, Validators, Validator, ValidatorFn } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators, Validator, ValidatorFn } from '@angular/forms';
 import { AddClue } from 'src/app/modifiers/clue-modifiers/add-clue';
 import { SortClues } from 'src/app/modifiers/clue-modifiers/sort-clues';
 import { SetGridReferences } from 'src/app/modifiers/clue-modifiers/set-grid-references';
@@ -33,7 +33,7 @@ const defaultValue: ClueEditValue = {
 export class AddClueFormComponent extends TabbedDialogFormBase implements OnInit {
     private subs: Subscription[] = [];
 
-    public form: FormGroup;
+    public form: UntypedFormGroup;
     public  puzzle: Puzzle;
     public letters: string[];
     public showAdvancedOptions = false;
@@ -43,7 +43,7 @@ export class AddClueFormComponent extends TabbedDialogFormBase implements OnInit
     constructor(
         private activePuzzle: IActivePuzzle,
         private detRef: ChangeDetectorRef,
-        private formBuilder: FormBuilder,
+        private formBuilder: UntypedFormBuilder,
         editorService: ClueDialogService,
     ) { 
         super(editorService)

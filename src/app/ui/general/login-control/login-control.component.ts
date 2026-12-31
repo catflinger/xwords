@@ -1,5 +1,5 @@
 import { Component, OnInit, Output, EventEmitter, OnDestroy, Input } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 
 import { AppService, AppStatus } from 'src/app/ui/general/app.service';
 import { AuthService } from 'src/app/services/app/auth.service';
@@ -19,7 +19,7 @@ export interface LoginControlOptions {
     styleUrls: ['./login-control.component.css']
 })
 export class LoginControlComponent implements OnInit, OnDestroy {
-    public form: FormGroup;
+    public form: UntypedFormGroup;
     public appStatus: AppStatus;
     public appSettings: AppSettings;
     private subs: Subscription[] = [];
@@ -30,7 +30,7 @@ export class LoginControlComponent implements OnInit, OnDestroy {
     constructor(
         private appService: AppService,
         private authService: AuthService,
-        private builder: FormBuilder,
+        private builder: UntypedFormBuilder,
         private settingsService: AppSettingsService,
     ) { }
 

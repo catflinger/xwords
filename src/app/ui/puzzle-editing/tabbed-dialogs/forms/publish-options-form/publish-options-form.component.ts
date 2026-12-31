@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy, Output, EventEmitter, Type, Input, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { IActivePuzzle } from 'src/app/services/puzzles/puzzle-management.service';
 import { Subscription } from 'rxjs';
-import { FormGroup, FormArray, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormArray, UntypedFormControl } from '@angular/forms';
 import { PublishOptions } from 'src/app/model/puzzle-model/publish-options';
 import { AddTextColumn } from 'src/app//modifiers/publish-options-modifiers/add-text-column';
 import { DeleteTextColumn } from 'src/app//modifiers/publish-options-modifiers/delete-text-column';
@@ -16,7 +16,7 @@ import { TabbedDialogFormBase } from '../tabbed-dialog-form-base';
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PublishOptionsFormComponent extends TabbedDialogFormBase implements OnInit, OnDestroy {
-    public form: FormGroup;
+    public form: UntypedFormGroup;
 
     @Input() public clueId: string;
 
@@ -30,14 +30,14 @@ export class PublishOptionsFormComponent extends TabbedDialogFormBase implements
         super(editorService)
     }
 
-    public get answerColsArray(): FormArray {
-        return this.form.get("answerCols") as FormArray;
+    public get answerColsArray(): UntypedFormArray {
+        return this.form.get("answerCols") as UntypedFormArray;
     }
 
     public ngOnInit() {
 
-        this.form = new FormGroup({
-            "answerCols": new FormArray([]),
+        this.form = new UntypedFormGroup({
+            "answerCols": new UntypedFormArray([]),
         });
 
         this.subs.push(this.activePuzzle.observe().subscribe(puzzle => {
@@ -49,13 +49,13 @@ export class PublishOptionsFormComponent extends TabbedDialogFormBase implements
         }));
     }
 
-    private makeControls(publishOptions: PublishOptions): FormGroup[] {
-        let controls: FormGroup[] = [];
+    private makeControls(publishOptions: PublishOptions): UntypedFormGroup[] {
+        let controls: UntypedFormGroup[] = [];
 
         publishOptions.textCols.forEach(col => {
-            controls.push(new FormGroup({
-                "caption": new FormControl(col.caption),
-                "textStyle": new FormControl(col.style),
+            controls.push(new UntypedFormGroup({
+                "caption": new UntypedFormControl(col.caption),
+                "textStyle": new UntypedFormControl(col.style),
             }));
         });
 

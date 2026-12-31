@@ -8,7 +8,7 @@ import { UpdateCell } from 'src/app//modifiers/grid-modifiers/update-cell';
 import { RenumberGid } from 'src/app//modifiers/grid-modifiers/renumber-grid';
 //import { NgbTabChangeEvent } from '@ng-bootstrap/ng-bootstrap';
 import { UpdateGridProperties } from 'src/app//modifiers/grid-modifiers/updare-grid-properties';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import { UpdateInfo } from 'src/app//modifiers/puzzle-modifiers/update-info';
 import { GridControlOptions, GridEditors } from '../../common';
 import { GridEditor } from '../../grid/grid-editors/grid-editor';
@@ -43,8 +43,8 @@ type ToolType = "grid" | "text" | "color" | "properties" | "captions" | "cells" 
 })
 export class GridEditorComponent implements OnInit, OnDestroy {
     public puzzle: Puzzle | null = null;
-    public form: FormGroup;
-    public captionForm: FormGroup;
+    public form: UntypedFormGroup;
+    public captionForm: UntypedFormGroup;
     public symmetrical: boolean = true;
     public numbered: boolean = true;
     public showCaptions: boolean = true;
@@ -69,7 +69,7 @@ export class GridEditorComponent implements OnInit, OnDestroy {
         private navService: NavService<AppTrackData>,
         private appService: AppService,
         private activePuzzle: IActivePuzzle,
-        private formBuilder: FormBuilder,
+        private formBuilder: UntypedFormBuilder,
         private gridEditorService: GridEditorService,
         private detRef: ChangeDetectorRef,
     ) {

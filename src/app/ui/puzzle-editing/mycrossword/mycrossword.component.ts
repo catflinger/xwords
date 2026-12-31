@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AppService, AppStatus } from '../../general/app.service';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import { DateTime } from 'luxon';
 import { Subscription } from 'rxjs';
 import { NavService } from 'src/app/services/navigation/nav.service';
@@ -13,14 +13,14 @@ import { AppTrackData } from 'src/app/services/navigation/tracks/app-track-data'
 })
 export class MycrosswordComponent implements OnInit {
    public appStatus: AppStatus;
-    public form: FormGroup;
+    public form: UntypedFormGroup;
 
     private subs: Subscription[] = [];
 
     constructor(
         private navService: NavService<AppTrackData>,
         private appService: AppService,
-        private formBuilder: FormBuilder,
+        private formBuilder: UntypedFormBuilder,
     ) { }
 
     public ngOnInit() {

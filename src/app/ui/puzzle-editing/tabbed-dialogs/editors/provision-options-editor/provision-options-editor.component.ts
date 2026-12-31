@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, SimpleChange } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { UpdateProvision } from 'src/app/modifiers/puzzle-modifiers/update-provision';
 import { IActivePuzzle } from 'src/app/services/puzzles/puzzle-management.service';
@@ -12,11 +12,11 @@ import { IActivePuzzle } from 'src/app/services/puzzles/puzzle-management.servic
 export class ProvisionOptionsEditorComponent implements OnInit, OnDestroy {
     private subs: Subscription[] = [];
 
-    public form: FormGroup;
+    public form: UntypedFormGroup;
     
     constructor(
         private activePuzzle: IActivePuzzle,
-        private fb: FormBuilder,
+        private fb: UntypedFormBuilder,
     ) { }
 
     public ngOnInit(): void {

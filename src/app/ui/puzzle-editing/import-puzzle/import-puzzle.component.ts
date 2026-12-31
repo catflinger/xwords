@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import bsCustomFileInput from 'bs-custom-file-input';
 import { NavService } from 'src/app/services/navigation/nav.service';
 import { AppTrackData } from 'src/app/services/navigation/tracks/app-track-data';
@@ -13,7 +13,7 @@ import { Puzzle } from 'src/app/model/puzzle-model/puzzle';
   styleUrls: ['./import-puzzle.component.css']
 })
 export class ImportPuzzleComponent implements OnInit {
-    public form: FormGroup;
+    public form: UntypedFormGroup;
 
     private file: File = null;
 
@@ -21,7 +21,7 @@ export class ImportPuzzleComponent implements OnInit {
         private appService: AppService,
         private navService: NavService<AppTrackData>,
         private puzzleService: PuzzleManagementService,
-        private formBuilder: FormBuilder,
+        private formBuilder: UntypedFormBuilder,
     ) {}
 
 

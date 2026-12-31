@@ -6,7 +6,7 @@ import { Subscription } from 'rxjs';
 import { AddGrid } from 'src/app//modifiers/grid-modifiers/add-grid';
 import { Grid } from 'src/app/model/puzzle-model/grid';
 import { GridProperties } from 'src/app/model/puzzle-model/grid-properties';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import { GridStyles, IGridCell } from 'src/app/model/interfaces';
 import { UpdateInfo } from 'src/app//modifiers/puzzle-modifiers/update-info';
 import { AppService } from '../../general/app.service';
@@ -24,7 +24,7 @@ export class GridStartComponent implements OnInit, OnDestroy {
     public readonly maxCellsAcross = 30;
     public readonly maxCellsDown = 30;
 
-    public form: FormGroup;
+    public form: UntypedFormGroup;
 
     private subs: Subscription[] = [];
 
@@ -33,7 +33,7 @@ export class GridStartComponent implements OnInit, OnDestroy {
         private navService: NavService<AppTrackData>,
         public activePuzzle: IActivePuzzle,
         private puzzleManager: IPuzzleManager,
-        private formBuilder: FormBuilder,
+        private formBuilder: UntypedFormBuilder,
     ) { }
 
     ngOnInit() {

@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { AppStatus, AppService } from 'src/app/ui/general/app.service';
 import { UpdatePreamble } from 'src/app//modifiers/publish-options-modifiers/update-preamble';
 import { IActivePuzzle } from 'src/app/services/puzzles/puzzle-management.service';
@@ -20,7 +20,7 @@ import { Puzzle } from 'src/app/model/puzzle-model/puzzle';
 })
 export class PublishPreambleComponent implements OnInit {
     public puzzle: Puzzle | null = null;
-    public form: FormGroup;
+    public form: UntypedFormGroup;
     public appStatus: AppStatus;
     public sample: Clue[];
     public today = new Date();
@@ -34,7 +34,7 @@ export class PublishPreambleComponent implements OnInit {
         private authService: AuthService,
         private appSettingsService: AppSettingsService,
         private activePuzzle: IActivePuzzle,
-        private formBuilder: FormBuilder,
+        private formBuilder: UntypedFormBuilder,
         private detRef: ChangeDetectorRef,) { }
 
     ngOnInit() {

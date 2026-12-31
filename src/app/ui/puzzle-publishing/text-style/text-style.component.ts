@@ -1,5 +1,5 @@
 import { Component, OnInit, Input, OnDestroy, ChangeDetectionStrategy, ChangeDetectorRef, Output, EventEmitter, forwardRef } from '@angular/core';
-import { ControlValueAccessor, FormBuilder, FormGroup, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { ControlValueAccessor, UntypedFormBuilder, UntypedFormGroup, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { TextStyleName } from 'src/app/model/interfaces';
 import { TextStyle } from 'src/app/model/puzzle-model/text-style';
@@ -16,7 +16,7 @@ import { TextStyle } from 'src/app/model/puzzle-model/text-style';
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TextStyleComponent implements OnInit, OnDestroy, ControlValueAccessor {
-    public form: FormGroup;
+    public form: UntypedFormGroup;
     private propagateChange = (_: any) => { };
 
     private subs: Subscription[] = [];
@@ -26,7 +26,7 @@ export class TextStyleComponent implements OnInit, OnDestroy, ControlValueAccess
     @Output() change = new EventEmitter<void>();
 
     constructor(
-        private formBuilder: FormBuilder,
+        private formBuilder: UntypedFormBuilder,
         private detRef: ChangeDetectorRef,
         ) { }
 

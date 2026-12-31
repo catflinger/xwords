@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy, Output, EventEmitter, ElementRef, AfterViewInit, ViewChildren, QueryList, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
-import { FormBuilder, FormGroup, FormArray } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, UntypedFormArray } from '@angular/forms';
 import { Clue } from 'src/app/model/puzzle-model/clue';
 import { Subscription } from 'rxjs';
 import { ClueTextChunk } from '../../../../clues/clue-text-control/clue-text-control.component';
@@ -45,7 +45,7 @@ export class ClueAnnotatorFormComponent extends TabbedDialogFormBase implements 
 
     public grid: Grid | null = null;
     public clue: Clue | null = null;
-    public form: FormGroup;
+    public form: UntypedFormGroup;
     public appSettings: AppSettings | null = null;
     public tipInstance: TipInstance | null = null;
     public tipStatus: TipStatus = new TipStatus(false, false, false);
@@ -61,7 +61,7 @@ export class ClueAnnotatorFormComponent extends TabbedDialogFormBase implements 
         private activePuzzle: IActivePuzzle,
         private appSettingsService: AppSettingsService,
         editorService: ClueDialogService,
-        private formBuilder: FormBuilder,
+        private formBuilder: UntypedFormBuilder,
         private modalService: NgbModal,
         private detRef: ChangeDetectorRef,
     ) {
@@ -74,8 +74,8 @@ export class ClueAnnotatorFormComponent extends TabbedDialogFormBase implements 
         });
     }
 
-    public get answersFormArray(): FormArray {
-        return this.form.get("answers") as FormArray;
+    public get answersFormArray(): UntypedFormArray {
+        return this.form.get("answers") as UntypedFormArray;
     }
 
     public ngOnInit() {

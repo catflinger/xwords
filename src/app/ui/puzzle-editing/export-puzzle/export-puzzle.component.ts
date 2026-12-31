@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { Puzzle } from 'src/app/model/puzzle-model/puzzle';
 import { NavService } from 'src/app/services/navigation/nav.service';
@@ -17,7 +17,7 @@ import { DateTime } from "luxon";
 })
 export class ExportPuzzleComponent implements OnInit {
     public puzzle: Puzzle = null;
-    public form: FormGroup;
+    public form: UntypedFormGroup;
     public done = false;
 
     private subs: Subscription[] = [];
@@ -26,7 +26,7 @@ export class ExportPuzzleComponent implements OnInit {
         private navService: NavService<AppTrackData>,
         private appService: AppService,
         private activePuzzle: IActivePuzzle,
-        private formBuilder: FormBuilder,
+        private formBuilder: UntypedFormBuilder,
         private detRef: ChangeDetectorRef,
     ) { }
 

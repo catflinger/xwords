@@ -3,7 +3,7 @@ import { Subscription } from 'rxjs';
 import { Puzzle } from 'src/app/model/puzzle-model/puzzle';
 import { IActivePuzzle } from 'src/app/services/puzzles/puzzle-management.service';
 import { Clear } from 'src/app//modifiers/puzzle-modifiers/clear';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import { AppService } from '../../general/app.service';
 import { NavService } from '../../../services/navigation/nav.service';
 import { AppTrackData } from '../../../services/navigation/tracks/app-track-data';
@@ -18,7 +18,7 @@ import { debounceTime } from 'rxjs/operators';
 })
 export class GridImageComponent implements OnInit, OnDestroy {
     public puzzle: Puzzle = null;
-    public form: FormGroup;
+    public form: UntypedFormGroup;
 
     public dataUrl: string;
     public filename: string;
@@ -31,7 +31,7 @@ export class GridImageComponent implements OnInit, OnDestroy {
         private navService: NavService<AppTrackData>,
         private appService: AppService,
         private activePuzzle: IActivePuzzle,
-        private formBuilder: FormBuilder,
+        private formBuilder: UntypedFormBuilder,
         private detRef: ChangeDetectorRef,
     ) { }
 

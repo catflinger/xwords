@@ -2,7 +2,7 @@ import { v4 as uuid } from "uuid";
 import { Component, OnInit, OnDestroy, Input, Output, EventEmitter, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { IActivePuzzle } from 'src/app/services/puzzles/puzzle-management.service';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { ClueDialogService } from '../../clue-dialog.service';
 import { TabbedDialogFormBase } from '../tabbed-dialog-form-base';
 import { ClueEditValue } from "../../editors/clue-editor-control/clue-editor-control.component";
@@ -23,7 +23,7 @@ import { UpdateProvision } from "src/app/modifiers/puzzle-modifiers/update-provi
 export class EditClueFormComponent extends TabbedDialogFormBase implements OnInit, OnDestroy {
     private subs: Subscription[] = [];
 
-    public form: FormGroup;
+    public form: UntypedFormGroup;
     public clue: Clue = null;
 
     @Input() showHelp: boolean = true;
@@ -31,7 +31,7 @@ export class EditClueFormComponent extends TabbedDialogFormBase implements OnIni
 
     constructor(
         private activePuzzle:IActivePuzzle,
-        private formBuilder: FormBuilder,
+        private formBuilder: UntypedFormBuilder,
         editorService: ClueDialogService,
         private changeRef: ChangeDetectorRef,
     ) {

@@ -8,7 +8,7 @@ import { NavService } from '../../../services/navigation/nav.service';
 import { AppTrackData } from '../../../services/navigation/tracks/app-track-data';
 import { UpdatePublsihOptionTextStyle } from 'src/app/modifiers/publish-options-modifiers/update-publish-option-text-style';
 import { PublishOptions } from 'src/app/model/puzzle-model/publish-options';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { fifteensquaredAnswerStyle, fifteensquaredClueStyle, fifteensquaredDefinitionStyle } from 'src/app/model/puzzle-model/text-style';
 
 @Component({
@@ -20,7 +20,7 @@ import { fifteensquaredAnswerStyle, fifteensquaredClueStyle, fifteensquaredDefin
 export class PublishOptionsComponent implements OnInit, OnDestroy {
     public puzzle: Puzzle | null = null;
     public appStatus: AppStatus | null = null;
-    public form: FormGroup;
+    public form: UntypedFormGroup;
     
     private subs: Subscription[] = [];
 
@@ -28,7 +28,7 @@ export class PublishOptionsComponent implements OnInit, OnDestroy {
         private navService: NavService<AppTrackData>,
         private appService: AppService,
         private activePuzzle: IActivePuzzle,
-        private fb: FormBuilder,
+        private fb: UntypedFormBuilder,
         private detRef: ChangeDetectorRef,
     ) {
         this.form = this.fb.group({

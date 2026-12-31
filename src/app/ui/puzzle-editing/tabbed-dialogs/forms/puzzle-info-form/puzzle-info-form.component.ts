@@ -1,5 +1,5 @@
 import { Component, OnInit, Input, ChangeDetectorRef, OnDestroy, ChangeDetectionStrategy, Output, EventEmitter } from '@angular/core';
-import { FormGroup, Validators, FormBuilder } from '@angular/forms';
+import { UntypedFormGroup, Validators, UntypedFormBuilder } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { IActivePuzzle } from 'src/app/services/puzzles/puzzle-management.service';
 import { UpdateInfo } from 'src/app/modifiers/puzzle-modifiers/update-info';
@@ -13,7 +13,7 @@ import { TabbedDialogFormBase } from '../tabbed-dialog-form-base';
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PuzzleInfoFormComponent extends TabbedDialogFormBase implements OnInit, OnDestroy {
-    public form: FormGroup;
+    public form: UntypedFormGroup;
 
     @Input() public clueId: string;
     @Output() close = new EventEmitter<void>();
@@ -23,7 +23,7 @@ export class PuzzleInfoFormComponent extends TabbedDialogFormBase implements OnI
     constructor(
         private activePuzzle: IActivePuzzle,
         private detRef: ChangeDetectorRef,
-        private formBuilder: FormBuilder,
+        private formBuilder: UntypedFormBuilder,
         editorService: ClueDialogService,
     ) { 
         super(editorService)
