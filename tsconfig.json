@@ -5,7 +5,10 @@
   "compileOnSave": false,
   "compilerOptions": {
     "strict": false,
-    "baseUrl": "./",
+    "paths": {
+      "src/*": ["./src/*"]
+    },
+    "rootDir": "./src",
     "outDir": "./dist/out-tsc",
     "sourceMap": true,
     "declaration": false,

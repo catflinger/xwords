@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NavService } from '../../../services/navigation/nav.service';
 import { AppTrackData } from '../../../services/navigation/tracks/app-track-data';
 import { IPuzzleManager } from 'src/app/services/puzzles/puzzle-management.service';
@@ -9,6 +9,7 @@ import { UpdateInfo } from 'src/app//modifiers/puzzle-modifiers/update-info';
     selector: 'app-create-puzzle',
     templateUrl: './create-puzzle.component.html',
     styleUrls: ['./create-puzzle.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CreatePuzzleComponent implements OnInit {

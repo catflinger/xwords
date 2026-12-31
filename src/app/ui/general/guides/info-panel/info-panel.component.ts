@@ -4,6 +4,7 @@ import { Component, OnInit, Input, ChangeDetectionStrategy, ChangeDetectorRef } 
     selector: 'app-info-panel',
     templateUrl: './info-panel.component.html',
     styleUrls: ['./info-panel.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class InfoPanelComponent {

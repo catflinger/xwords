@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { PuzzleProvider } from 'src/app/model/interfaces';
@@ -13,6 +13,7 @@ const dateFormat = "DD-MM-yyyy";
     selector: 'app-guardian',
     templateUrl: './guardian.component.html',
     styleUrls: ['./guardian.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GuardianComponent implements OnInit, OnDestroy {

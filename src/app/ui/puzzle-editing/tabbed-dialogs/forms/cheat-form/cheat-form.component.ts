@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, EventEmitter, OnDestroy } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { IActivePuzzle } from 'src/app/services/puzzles/puzzle-management.service';
 import { Cheat } from 'src/app/modifiers/clue-modifiers/cheat';
 import { IClueEditorForm } from '../../clue-dialog/clue-dialog.component';
@@ -10,6 +10,7 @@ import { TabbedDialogFormBase } from '../tabbed-dialog-form-base';
     selector: 'app-cheat-form',
     templateUrl: './cheat-form.component.html',
     styleUrls: ['./cheat-form.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CheatFormComponent extends TabbedDialogFormBase implements OnDestroy {

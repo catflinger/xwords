@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewInit } from '@angular/core';
+import { Component, OnInit, AfterViewInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import { AppService } from '../../general/app.service';
 import { NavService } from '../../../services/navigation/nav.service';
@@ -9,6 +9,7 @@ import bsCustomFileInput from "bs-custom-file-input";
     selector: 'app-special-pdf',
     templateUrl: './special-pdf.component.html',
     styleUrls: ['./special-pdf.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SpecialPdfComponent implements OnInit, AfterViewInit {

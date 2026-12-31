@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { IPuzzleManager, IActivePuzzle } from 'src/app/services/puzzles/puzzle-management.service';
 import { NavService } from '../../../services/navigation/nav.service';
 import { AppTrackData } from '../../../services/navigation/tracks/app-track-data';
@@ -17,6 +17,7 @@ import { SetGridCaptions } from 'src/app/modifiers/grid-modifiers/set-grid-capti
     selector: 'app-grid-start',
     templateUrl: './grid-start.component.html',
     styleUrls: ['./grid-start.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GridStartComponent implements OnInit, OnDestroy {

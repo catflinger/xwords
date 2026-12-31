@@ -1,10 +1,11 @@
-import { Component, OnInit, Input, Output, EventEmitter, ContentChildren, QueryList, ElementRef, ViewChildren, ViewChild } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, ContentChildren, QueryList, ElementRef, ViewChildren, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ClueTextChunk } from '../clue-text-control/clue-text-control.component';
 
 @Component({
     selector: 'app-clue-text-chunk',
     templateUrl: './clue-text-chunk.component.html',
     styleUrls: ['./clue-text-chunk.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ClueTextChunkComponent implements OnInit {

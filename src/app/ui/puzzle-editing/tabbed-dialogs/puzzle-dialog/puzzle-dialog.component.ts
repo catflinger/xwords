@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, EventEmitter, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { Puzzle } from 'src/app/model/puzzle-model/puzzle';
 import { Subscription } from 'rxjs';
 import { IActivePuzzle } from 'src/app/services/puzzles/puzzle-management.service';
@@ -7,6 +7,7 @@ import { IActivePuzzle } from 'src/app/services/puzzles/puzzle-management.servic
     selector: 'app-puzzle-dialog',
     templateUrl: './puzzle-dialog.component.html',
     styleUrls: ['./puzzle-dialog.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PuzzleDialogComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import bsCustomFileInput from 'bs-custom-file-input';
 import { NavService } from 'src/app/services/navigation/nav.service';
@@ -11,6 +11,7 @@ import { Puzzle } from 'src/app/model/puzzle-model/puzzle';
     selector: 'app-import-puzzle',
     templateUrl: './import-puzzle.component.html',
     styleUrls: ['./import-puzzle.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ImportPuzzleComponent implements OnInit {

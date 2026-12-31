@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { AppService, AppStatus } from 'src/app/ui/general/app.service';
 import { AppSettingsService } from 'src/app/services/app/app-settings.service';
@@ -10,6 +10,7 @@ import { AppTrackData } from '../../../services/navigation/tracks/app-track-data
     selector: 'app-login',
     templateUrl: './login.component.html',
     styleUrls: ['./login.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class LoginComponent implements OnInit, OnDestroy {

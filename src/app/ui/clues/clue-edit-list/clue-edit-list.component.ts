@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef, Input } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, Input, ChangeDetectionStrategy } from '@angular/core';
 import { NavService } from 'src/app/services/navigation/nav.service';
 import { AppTrackData } from 'src/app/services/navigation/tracks/app-track-data';
 import { IActivePuzzle } from 'src/app/services/puzzles/puzzle-management.service';
@@ -19,6 +19,7 @@ import { SetRedirects } from 'src/app/modifiers/clue-modifiers/set-redirects';
     selector: 'app-clue-edit-list',
     templateUrl: './clue-edit-list.component.html',
     styleUrls: ['./clue-edit-list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ClueEditListComponent implements OnInit {

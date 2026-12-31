@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { AppService, AppStatus } from '../../general/app.service';
 import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import { DateTime } from 'luxon';
@@ -10,6 +10,7 @@ import { AppTrackData } from 'src/app/services/navigation/tracks/app-track-data'
     selector: 'app-mycrossword',
     templateUrl: './mycrossword.component.html',
     styleUrls: ['./mycrossword.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MycrosswordComponent implements OnInit {

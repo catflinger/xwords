@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, EventEmitter, OnDestroy, Input } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, OnDestroy, Input, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 
 import { AppService, AppStatus } from 'src/app/ui/general/app.service';
@@ -17,6 +17,7 @@ export interface LoginControlOptions {
     selector: 'app-login-control',
     templateUrl: './login-control.component.html',
     styleUrls: ['./login-control.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class LoginControlComponent implements OnInit, OnDestroy {

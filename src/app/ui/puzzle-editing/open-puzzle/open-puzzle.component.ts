@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { AppService, OpenPuzzleParamters } from '../../general/app.service';
 import { AuthService, Credentials } from 'src/app/services/app/auth.service';
@@ -12,6 +12,7 @@ import { AppTrackData } from '../../../services/navigation/tracks/app-track-data
     selector: 'app-open-puzzle',
     templateUrl: './open-puzzle.component.html',
     styleUrls: ['./open-puzzle.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class OpenPuzzleComponent implements OnInit, OnDestroy {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Puzzle } from 'src/app/model/puzzle-model/puzzle';
 import { range, Subscription } from 'rxjs';
 import { IActivePuzzle } from 'src/app/services/puzzles/puzzle-management.service';
@@ -118,6 +118,7 @@ class WordfinderResult {
     selector: 'app-nina-finder',
     templateUrl: './nina-finder.component.html',
     styleUrls: ['./nina-finder.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class NinaFinderComponent implements OnInit {

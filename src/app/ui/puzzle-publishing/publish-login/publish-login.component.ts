@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { AppService, AppStatus } from 'src/app/ui/general/app.service';
 import { IActivePuzzle } from 'src/app/services/puzzles/puzzle-management.service';
@@ -12,6 +12,7 @@ import { AppTrackData } from '../../../services/navigation/tracks/app-track-data
     selector: 'app-publish-login',
     templateUrl: './publish-login.component.html',
     styleUrls: ['./publish-login.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PublishLoginComponent implements OnInit {

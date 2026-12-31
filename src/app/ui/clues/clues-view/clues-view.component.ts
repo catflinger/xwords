@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { Clue } from 'src/app/model/puzzle-model/clue';
 
@@ -14,6 +14,7 @@ import { Clue } from 'src/app/model/puzzle-model/clue';
     selector: 'app-clues-view',
     templateUrl: './clues-view.component.html',
     styleUrls: ['./clues-view.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CluesViewComponent implements OnInit, OnDestroy {

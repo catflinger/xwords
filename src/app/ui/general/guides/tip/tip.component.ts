@@ -38,7 +38,7 @@
 *
 */
 
-import { Component, OnInit, Input, Output, EventEmitter, OnDestroy } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { AppSettingsService } from 'src/app/services/app/app-settings.service';
 import { TipInstance, TipStatus, TipInstanceFactory } from './tip-instance';
@@ -48,6 +48,7 @@ import { TipKey } from 'src/app/services/common';
     selector: 'app-tip',
     templateUrl: './tip.component.html',
     styleUrls: ['./tip.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class TipComponent implements OnInit, OnDestroy {

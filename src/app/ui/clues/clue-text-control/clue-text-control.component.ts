@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, ViewChildren, QueryList, EventEmitter, OnChanges, forwardRef, HostListener } from '@angular/core';
+import { Component, OnInit, Input, Output, ViewChildren, QueryList, EventEmitter, OnChanges, forwardRef, HostListener, ChangeDetectionStrategy } from '@angular/core';
 import { ClueTextChunkComponent } from '../clue-text-chunk/clue-text-chunk.component';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { TextChunk } from 'src/app/model/puzzle-model/clue-text-chunk';
@@ -23,6 +23,7 @@ export class ClueTextChunk {
             useExisting: forwardRef(() => ClueTextControlComponent),
             multi: true
         }],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ClueTextControlComponent implements ControlValueAccessor, OnInit {

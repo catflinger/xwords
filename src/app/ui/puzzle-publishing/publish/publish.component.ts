@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ViewChild, } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs/internal/Subscription';
 import { PublicationService, PublishGridResult } from 'src/app/services/puzzles/publication.service';
 import { AppStatus, AppService } from 'src/app/ui/general/app.service';
@@ -20,6 +20,7 @@ export type PublishActions = "nothing" | "upload" | "publish" | "copy-post" | "c
     selector: 'app-publish',
     templateUrl: './publish.component.html',
     styleUrls: ['./publish.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PublishComponent implements OnInit, OnDestroy {

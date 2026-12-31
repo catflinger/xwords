@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, Inject, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { IActivePuzzle } from 'src/app/services/puzzles/puzzle-management.service';
 import { AppService } from '../../general/app.service';
@@ -9,6 +9,7 @@ import { AppTrackData } from '../../../services/navigation/tracks/app-track-data
     selector: 'app-publish-complete',
     templateUrl: './publish-complete.component.html',
     styleUrls: ['./publish-complete.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PublishCompleteComponent implements OnInit, OnDestroy {

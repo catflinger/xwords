@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { AppStatus, AppService } from '../../general/app.service';
 import { AppSettings } from 'src/app/services/common';
 import { Subscription } from 'rxjs';
@@ -11,6 +11,7 @@ import { UIResult } from '../../common';
     selector: 'app-special-login',
     templateUrl: './special-login.component.html',
     styleUrls: ['./special-login.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SpecialLoginComponent implements OnInit {

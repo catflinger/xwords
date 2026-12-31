@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { JAnswer } from '../jigsaw-model';
 
@@ -6,6 +6,7 @@ import { JAnswer } from '../jigsaw-model';
     selector: 'app-jigsaw-clues-view',
     templateUrl: './jigsaw-clues-view.component.html',
     styleUrls: ['./jigsaw-clues-view.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class JigsawCluesViewComponent implements OnInit, OnDestroy {

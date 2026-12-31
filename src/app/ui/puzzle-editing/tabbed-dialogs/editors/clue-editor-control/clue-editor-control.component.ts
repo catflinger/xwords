@@ -1,4 +1,4 @@
-import { Component, forwardRef, OnInit, SimpleChange } from '@angular/core';
+import { Component, forwardRef, OnInit, SimpleChange, ChangeDetectionStrategy } from '@angular/core';
 import { ControlValueAccessor, UntypedFormBuilder, UntypedFormGroup, NG_VALUE_ACCESSOR, Validators } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { CaptionStyle, ClueGroup } from 'src/app/model/interfaces';
@@ -26,6 +26,7 @@ export interface ClueEditValue {
             multi: true
         },
     ],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ClueEditorControlComponent implements ControlValueAccessor, OnInit {

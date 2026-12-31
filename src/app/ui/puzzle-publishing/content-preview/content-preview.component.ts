@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, ChangeDetectionStrategy } from '@angular/core';
 import { combineLatest, Subscription } from 'rxjs';
 import { Puzzle } from 'src/app/model/puzzle-model/puzzle';
 import { AppSettingsService } from 'src/app/services/app/app-settings.service';
@@ -20,6 +20,7 @@ import { ContentGenerator } from 'src/app/services/content-generator/content-gen
     selector: 'app-content-preview',
     templateUrl: './content-preview.component.html',
     styleUrls: ['./content-preview.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ContentPreviewComponent implements OnInit, AfterViewInit, OnDestroy {

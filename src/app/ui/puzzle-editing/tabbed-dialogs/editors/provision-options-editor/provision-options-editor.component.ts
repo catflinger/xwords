@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, SimpleChange } from '@angular/core';
+import { Component, OnDestroy, OnInit, SimpleChange, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { UpdateProvision } from 'src/app/modifiers/puzzle-modifiers/update-provision';
@@ -8,6 +8,7 @@ import { IActivePuzzle } from 'src/app/services/puzzles/puzzle-management.servic
     selector: 'app-provision-options-editor',
     templateUrl: './provision-options-editor.component.html',
     styleUrls: ['./provision-options-editor.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ProvisionOptionsEditorComponent implements OnInit, OnDestroy {
