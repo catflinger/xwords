@@ -178,7 +178,8 @@ function emptyGridData(): IGrid {
                 down: 5,
             }
         },
-        cells: []
+        cells: [],
+        decoration: { lines: [] }
     }
 
     for (let x = 0; x < 5; x++) {

@@ -37,7 +37,7 @@ export class LinkValidationService {
         */
         puzzle.clues.forEach((clue) => {
 
-            let cb: ClueBuffer = new ClueBuffer(puzzle.provision.captionStyle, clue.text, clue.group, null);
+            let cb: ClueBuffer = new ClueBuffer(puzzle.provision.captionStyle, clue.lineNumber, clue.text, clue.group);
 
             if (clue.redirect) {
                 // TO DO: should a redirect have an entry?

@@ -72,7 +72,8 @@ function emptyGridData(): IGrid {
                 down: 5,
             }
         },
-        cells: []
+        cells: [],
+        decoration: { lines: [] }
     }
 
     for (let x = 0; x < 5; x++) {
@@ -116,6 +117,9 @@ function getEmptyPuzzle(): IPuzzle {
             setter: "anon",
             wordpressId: null,
             instructions: null,
+            creationDate: new Date(),
+            href: "",
+            hints: [],
         },
         options: {
             linkMethod: "auto",
@@ -184,6 +188,8 @@ function makeClue(id: string, caption: string, group: ClueGroup, text: string): 
         format: "",
         comment: null,
         highlight: false,
+        hint: '',
+        lineNumber: 0,
         link: {
             warning: null,
             gridRefs: [],

@@ -7,10 +7,10 @@ import { MockTokeniserService } from './tokeniser/mock-tokeniser.service';
 import { IParseContext } from './text-parsing-context';
 import { IParseToken } from 'src/app/model/interfaces';
 import { MockTraceService } from './mocks/mock-trace';
-import { ITraceService, TraceService } from '../../app/trace.service';
+import { TraceService } from '../../app/trace.service';
 
 let mockTokeniser: MockTokeniserService = new MockTokeniserService(null);
-let mockTrace: ITraceService = new MockTraceService(null);
+let mockTrace = new MockTraceService(null) as unknown as TraceService;
 
 describe('TextParsingService', () => {
     

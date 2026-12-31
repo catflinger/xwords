@@ -109,6 +109,8 @@ function makeClue(caption: string, group: ClueGroup, text: string, answer: strin
         format: "",
         comment: null,
         highlight: false,
+        hint: "",
+        lineNumber: 0,
         chunks: [],
         warnings: [],
         link: {
@@ -137,6 +139,9 @@ function getEmptyPuzzle(): IPuzzle {
             setter: "anon",
             wordpressId: null,
             instructions: null,
+            creationDate: new Date(),
+            href: "",
+            hints: [],
         },
         provision: null,
         notes: {
@@ -181,7 +186,7 @@ function getEmptyPuzzle(): IPuzzle {
                 }
             ],
             includeGrid: false,
-            layout: "",
+            layout: "list",
             spacing: "small",
         },
     };
