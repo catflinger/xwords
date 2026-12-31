@@ -1,12 +1,14 @@
-<div *ngIf="clues.length">
-
+@if (clues.length) {
+  <div>
     <h3>{{direction}}</h3>
-
     <table>
-        <tbody>
-            <tr *ngFor="let clue of clues" (click)="onClueClick(clue)">
-                <app-clue-list-item [clueId]="clue.id" [options]="{showSolved: true}"></app-clue-list-item>
-            </tr>
-        </tbody>
+      <tbody>
+        @for (clue of clues; track clue) {
+          <tr (click)="onClueClick(clue)">
+            <app-clue-list-item [clueId]="clue.id" [options]="{showSolved: true}"></app-clue-list-item>
+          </tr>
+        }
+      </tbody>
     </table>
-</div>
+  </div>
+}

@@ -1,10 +1,16 @@
-<div *ngIf="answers && answers.length">
+@if (answers && answers.length) {
+  <div>
     <table>
-        <tbody>
-            <tr *ngFor="let answer of answers">
-                <td class="caption">{{answer.text}}</td>
-                <td><span *ngIf="answer.light">{{answer.light.anchor}} {{answer.light.direction}}</span></td>
-            </tr>
-        </tbody>
+      <tbody>
+        @for (answer of answers; track answer) {
+          <tr>
+            <td class="caption">{{answer.text}}</td>
+            <td>@if (answer.light) {
+              <span>{{answer.light.anchor}} {{answer.light.direction}}</span>
+            }</td>
+          </tr>
+        }
+      </tbody>
     </table>
-</div>
+  </div>
+}

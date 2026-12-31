@@ -1,2 +1,4 @@
-<span #span *ngIf="chunk" [ngClass]="chunk.isDefinition ? 'definition' : 'plain'">{{chunk.text}}</span>
+@if (chunk) {
+  <span #span [ngClass]="chunk.isDefinition ? 'definition' : 'plain'">{{chunk.text}}</span>
+}
 

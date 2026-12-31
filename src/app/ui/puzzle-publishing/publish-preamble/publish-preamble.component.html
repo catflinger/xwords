@@ -1,47 +1,51 @@
 <h3>preamble</h3>
 
-<div *ngIf="puzzle?.info?.href">
+@if (puzzle?.info?.href) {
+  <div>
     <div>
-        The original puzzle may be found here: 
-        <a href="{{ puzzle?.info?.href }}" target="_blank">{{ puzzle?.info?.href }}</a>
+      The original puzzle may be found here:
+      <a href="{{ puzzle?.info?.href }}" target="_blank">{{ puzzle?.info?.href }}</a>
     </div>
     <button type="button" class="btn btn-outline-primary btn-sm" (click)="onAddHref()">Insert this link</button>
-</div>
+  </div>
+}
 
-<form [formGroup]="form" *ngIf="puzzle">
-
-    <div class="row" *ngIf="puzzle">
+@if (puzzle) {
+  <form [formGroup]="form">
+    @if (puzzle) {
+      <div class="row">
         <div class="col">
-            <div class="mt-4">
-                <p>Enter the title for this post</p>
-                <input id="title" type="text" class="w-100 ps-2" formControlName="title">
-            </div>
-
-            <div class="mt-4">
-                <p>Introductory remarks (visible on the homepage - avoid spoilers)</p>
-                <quill-editor formControlName="header" format="object"></quill-editor>
-            </div>
+          <div class="mt-4">
+            <p>Enter the title for this post</p>
+            <input id="title" type="text" class="w-100 ps-2" formControlName="title">
+          </div>
+          <div class="mt-4">
+            <p>Introductory remarks (visible on the homepage - avoid spoilers)</p>
+            <quill-editor formControlName="header" format="object"></quill-editor>
+          </div>
         </div>
-    </div>
-    
-    <div class="row" *ngIf="puzzle">
+      </div>
+    }
+    @if (puzzle) {
+      <div class="row">
         <div class="col">
-            <div class="mt-4">
-                <p>Further comment on the puzzle (only visible inside your post)</p>
-                <quill-editor formControlName="body" format="object"></quill-editor>
-            </div>
+          <div class="mt-4">
+            <p>Further comment on the puzzle (only visible inside your post)</p>
+            <quill-editor formControlName="body" format="object"></quill-editor>
+          </div>
         </div>
-    </div>
-
-
-    <div class="row" *ngIf="puzzle">
+      </div>
+    }
+    @if (puzzle) {
+      <div class="row">
         <div class="col">
-            <div class="mt-4">
-                <button type="button" class="btn btn-primary me-3" (click)="onContinue()">Continue</button>
-                <button type="button" class="btn btn-primary me-3" (click)="onBack()">Back</button>
-                <button type="button" class="btn btn-primary me-3" (click)="onPreview()">Preview</button>
-            </div>
+          <div class="mt-4">
+            <button type="button" class="btn btn-primary me-3" (click)="onContinue()">Continue</button>
+            <button type="button" class="btn btn-primary me-3" (click)="onBack()">Back</button>
+            <button type="button" class="btn btn-primary me-3" (click)="onPreview()">Preview</button>
+          </div>
         </div>
-    </div>
-
-</form>
+      </div>
+    }
+  </form>
+}

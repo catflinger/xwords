@@ -1,105 +1,110 @@
-<form [formGroup]="form" *ngIf="puzzle && clue && appSettings">
-
+@if (puzzle && clue && appSettings) {
+  <form [formGroup]="form">
     <div class="row mt-3">
-        <div class="col text-left">
-            <h5 class="text-capitalize">{{clue.caption}}</h5>
-        </div>
-        <div class="col text-end">
-            <button type="button" class="btn btn-link"
-                (click)="onClearDefinition()">clear definition</button>
-        </div>
+      <div class="col text-left">
+        <h5 class="text-capitalize">{{clue.caption}}</h5>
+      </div>
+      <div class="col text-end">
+        <button type="button" class="btn btn-link"
+        (click)="onClearDefinition()">clear definition</button>
+      </div>
     </div>
-
     <div class="row mt-3">
-        <div class="col">
-            <h4>
-                <app-clue-text-control formControlName="chunks" (change)="onChange(0)"></app-clue-text-control>
-            </h4>
-        </div>
+      <div class="col">
+        <h4>
+          <app-clue-text-control formControlName="chunks" (change)="onChange(0)"></app-clue-text-control>
+        </h4>
+      </div>
     </div>
-
     <div class="row mt-3">
-        <div class="col">
-            <app-tip key="definitionWarning" (instance)="onTipInstance($event)" maxActivations="1">
-                You have not highlighted the definition yet.
-                To highlight the definition clue select part of the clue text using your mouse or other pointing
-                device.
-            </app-tip>
-        </div>
+      <div class="col">
+        <app-tip key="definitionWarning" (instance)="onTipInstance($event)" maxActivations="1">
+          You have not highlighted the definition yet.
+          To highlight the definition clue select part of the clue text using your mouse or other pointing
+          device.
+        </app-tip>
+      </div>
     </div>
-
-    <div class="row mt-3" *ngIf="grid">
+    @if (grid) {
+      <div class="row mt-3">
         <div class="col">
-            <h4 class="spacey">
-                <span *ngFor="let chunk of latestAnswer" [ngClass]="chunk.klass">{{chunk.letter}}</span>
-            </h4>
+          <h4 class="spacey">
+            @for (chunk of latestAnswer; track chunk) {
+              <span [ngClass]="chunk.klass">{{chunk.letter}}</span>
+            }
+          </h4>
         </div>
-    </div>
-
+      </div>
+    }
     <div class="row mt-3">
-        <div class="col">
-            <app-tip group="none" [suppressable]="false" *ngIf="showAnnotation">{{clue.annotation}}</app-tip>
-
-            <div formArrayName="answers" class="form-group" *ngFor="let item of answersFormArray.controls; index as i; trackBy: trackAnswersBy">
-                <div [formGroupName]="i" class="mt-3">
-
-                    <div class="float-start">
-                        <label [for]="item.value.id">{{item.value.caption}}</label>
-                    </div>
-
-                    <div class="float-end" *ngIf="i === 0 && clue.solution && appSettings.general.showCheat.enabled">
-                        <button type="button" class="btn btn-link"
-                            *ngIf="!(puzzle.publishOptions && puzzle.publishOptions.textCols.length > 1)"
-                            (click)="onCheat()">cheat</button>
-                        <button type="button" class="btn btn-link" (click)="onAnnotation()"
-                            *ngIf="clue.annotation">annotation</button>
-                    </div>
-
-                    <input
-                        *ngIf="i != 1 || puzzle.info.provider != 'quick-cryptic'"
-                        [attr.id]="item.value.id"
-                        class="form-control"
-                        [ngClass]="{'text-uppercase': !i}"
-                        #answer
-                        formControlName="answer"
-                        (input)="onChange(i)"
-                        (keyup.enter)="onAnswerSubmit(i)"
-                    >
-
-                    <app-clue-hint-control
-                        *ngIf="i === 1 && puzzle.info.provider === 'quick-cryptic'"
-                        #answer
-                        (change)="onChange(i)"
-                        [attr.id]="item.value.id"
-                        [hints]="puzzle.info.hints"
-                        formControlName="answer"></app-clue-hint-control>
+      <div class="col">
+        @if (showAnnotation) {
+          <app-tip group="none" [suppressable]="false">{{clue.annotation}}</app-tip>
+        }
+        @for (item of answersFormArray.controls; track $index; let i = $index) {
+          <div formArrayName="answers" class="form-group">
+            <div [formGroupName]="i" class="mt-3">
+              <div class="float-start">
+                <label [for]="item.value.id">{{item.value.caption}}</label>
+              </div>
+              @if (i === 0 && clue.solution && appSettings.general.showCheat.enabled) {
+                <div class="float-end">
+                  @if (!(puzzle.publishOptions && puzzle.publishOptions.textCols.length > 1)) {
+                    <button type="button" class="btn btn-link"
+                    (click)="onCheat()">cheat</button>
+                  }
+                  @if (clue.annotation) {
+                    <button type="button" class="btn btn-link" (click)="onAnnotation()"
+                    >annotation</button>
+                  }
                 </div>
+              }
+              @if (i != 1 || puzzle.info.provider != 'quick-cryptic') {
+                <input
+                  [attr.id]="item.value.id"
+                  class="form-control"
+                  [ngClass]="{'text-uppercase': !i}"
+                  #answer
+                  formControlName="answer"
+                  (input)="onChange(i)"
+                  (keyup.enter)="onAnswerSubmit(i)"
+                  >
+              }
+              @if (i === 1 && puzzle.info.provider === 'quick-cryptic') {
+                <app-clue-hint-control
+                  #answer
+                  (change)="onChange(i)"
+                  [attr.id]="item.value.id"
+                  [hints]="puzzle.info.hints"
+                formControlName="answer"></app-clue-hint-control>
+              }
             </div>
-        </div>
+          </div>
+        }
+      </div>
     </div>
-
     <div class="row mt-3">
-        <div class="col">
-            <div class="form-group mb-0">
-                <div>
-                    <label for="comment">Comment</label>
-                </div>
-
-                <div>
-                    <quill-editor id="comment" formControlName="comment" format="object"
-                        (onContentChanged)="onChange(0)"></quill-editor>
-                </div>
-            </div>
+      <div class="col">
+        <div class="form-group mb-0">
+          <div>
+            <label for="comment">Comment</label>
+          </div>
+          <div>
+            <quill-editor id="comment" formControlName="comment" format="object"
+            (onContentChanged)="onChange(0)"></quill-editor>
+          </div>
         </div>
+      </div>
     </div>
-
     <div class="row mt-3">
-        <div class="col">
-            <div class="text-warning" *ngIf="showTextWarning">
-                <span> {{warnings[0]}}</span>
-            </div>
-        </div>
+      <div class="col">
+        @if (showTextWarning) {
+          <div class="text-warning">
+            <span> {{warnings[0]}}</span>
+          </div>
+        }
+      </div>
     </div>
-
-</form>
+  </form>
+}
 

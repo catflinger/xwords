@@ -1,10 +1,11 @@
 <h3>Login</h3>
 
-<app-login-control
-    *ngIf="appStatus" 
+@if (appStatus) {
+  <app-login-control
     [options]="{ continueButtonText: 'Continue', cancelButtonText: 'Back'}"
     (close)="onClose($event)"
     >
-</app-login-control>
+  </app-login-control>
+}
 
 

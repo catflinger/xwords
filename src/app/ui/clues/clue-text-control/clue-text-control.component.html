@@ -1,3 +1,5 @@
 <div class="p-3 border border-dark" (mouseup)="onMouseUp()">
-    <app-clue-text-chunk *ngFor="let chunk of chunks" [chunk]="chunk"></app-clue-text-chunk>
+  @for (chunk of chunks; track chunk) {
+    <app-clue-text-chunk [chunk]="chunk"></app-clue-text-chunk>
+  }
 </div>

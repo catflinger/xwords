@@ -1,7 +1,13 @@
-<div class="my-3" *ngIf="puzzle">
+@if (puzzle) {
+  <div class="my-3">
     <button class="btn btn-primary me-3" type="button" (click)="onClose()">Close preview</button>
-    <button class="btn btn-outline-primary me-3" type="button" (click)="onCopyText()"  *ngIf="content">Copy text</button>
-    <button class="btn btn-outline-primary me-3" type="button" (click)="onSaveGrid()" *ngIf="puzzle.publishOptions.includeGrid">Save grid image</button>
-</div>
+    @if (content) {
+      <button class="btn btn-outline-primary me-3" type="button" (click)="onCopyText()" >Copy text</button>
+    }
+    @if (puzzle.publishOptions.includeGrid) {
+      <button class="btn btn-outline-primary me-3" type="button" (click)="onSaveGrid()">Save grid image</button>
+    }
+  </div>
+}
 
 <app-content-preview></app-content-preview>

@@ -1,62 +1,69 @@
-<div *ngIf="puzzle">
+@if (puzzle) {
+  <div>
     <div class="row">
-        <div class="col">
-            <h5>{{puzzle.info.title}}</h5>
-        </div>
+      <div class="col">
+        <h5>{{puzzle.info.title}}</h5>
+      </div>
     </div>
-
     <div>
-        <app-clue-caption-validator (ignore)="onIgnoreSuggestions()" (edit)="onFixClue($event)" *ngIf="!hideSuggestions"></app-clue-caption-validator>
+      @if (!hideSuggestions) {
+        <app-clue-caption-validator (ignore)="onIgnoreSuggestions()" (edit)="onFixClue($event)"></app-clue-caption-validator>
+      }
     </div>
-
-    <div class="row" *ngIf="showEditor">
+    @if (showEditor) {
+      <div class="row">
         <div class="col">
-            <app-clue-dialog (close)="onEditorClose()"></app-clue-dialog>
+          <app-clue-dialog (close)="onEditorClose()"></app-clue-dialog>
         </div>
-    </div>
-
-    <ng-container *ngIf="showPuzzle && puzzle.info.instructions">
-        <div class="row mt-3 justify-content-center">
-            <div class="col-2"></div>
-            <div class="col-8"><h5>Instructions</h5></div>
-            <div class="col-2"></div>
-        </div>
-        <div class="row my-3 mb-5 justify-content-center">
-            <div class="col-2"></div>
-            <div class="col-8 border" [innerHtml]="puzzle.info.instructions | htmlAsIs"></div>
-            <div class="col-2"></div>
-        </div>
-    </ng-container>
-
-    <div class="row" *ngIf="showPuzzle">
-        <div class="col" *ngIf="puzzle.grid">
+      </div>
+    }
+    @if (showPuzzle && puzzle.info.instructions) {
+      <div class="row mt-3 justify-content-center">
+        <div class="col-2"></div>
+        <div class="col-8"><h5>Instructions</h5></div>
+        <div class="col-2"></div>
+      </div>
+      <div class="row my-3 mb-5 justify-content-center">
+        <div class="col-2"></div>
+        <div class="col-8 border" [innerHtml]="puzzle.info.instructions | htmlAsIs"></div>
+        <div class="col-2"></div>
+      </div>
+    }
+    @if (showPuzzle) {
+      <div class="row">
+        @if (puzzle.grid) {
+          <div class="col">
             <app-grid (cellClick)="onCellClick($event)" [options]="{ hideShading: true, showConflicts: true }"></app-grid>
-            <div class="text-danger" *ngIf="puzzle.grid.hasConflict()">* some across and down answers conflict</div>
-        </div>
-
+            @if (puzzle.grid.hasConflict()) {
+              <div class="text-danger">* some across and down answers conflict</div>
+            }
+          </div>
+        }
         <div class="col">
-            <app-clue-list direction="across" (clueClick)="onClueClick($event)" [followRedirects]="true"></app-clue-list>
+          <app-clue-list direction="across" (clueClick)="onClueClick($event)" [followRedirects]="true"></app-clue-list>
         </div>
-
         <div class="col">
-            <app-clue-list direction="down" (clueClick)="onClueClick($event)" [followRedirects]="true"></app-clue-list>
+          <app-clue-list direction="down" (clueClick)="onClueClick($event)" [followRedirects]="true"></app-clue-list>
         </div>
-    </div>
-
-    <div class="row  mb-5" *ngIf="showPuzzle">
+      </div>
+    }
+    @if (showPuzzle) {
+      <div class="row  mb-5">
         <div class="col text-left">
-            <button type="button" class="btn btn-primary me-3" (click)="onContinue()">Continue</button>
-            <button type="button" class="btn btn-primary me-3" (click)="onBlogger()">Open in blogger</button>
-            <button type="button" class="btn btn-secondary me-3 d-none" (click)="onJigsaw()">Open in jigsaw</button>
-            <button type="button" class="btn btn-primary me-3" (click)="onBack()">Back</button>
+          <button type="button" class="btn btn-primary me-3" (click)="onContinue()">Continue</button>
+          <button type="button" class="btn btn-primary me-3" (click)="onBlogger()">Open in blogger</button>
+          <button type="button" class="btn btn-secondary me-3 d-none" (click)="onJigsaw()">Open in jigsaw</button>
+          <button type="button" class="btn btn-primary me-3" (click)="onBack()">Back</button>
         </div>
         <div class="col text-end">
-            <button type="button" class="btn btn-link me-3" (click)="onOptions()">puzzle options...</button>
+          <button type="button" class="btn btn-link me-3" (click)="onOptions()">puzzle options...</button>
         </div>
-    </div>
-
-    <div *ngIf="appSettings.traceOutput">
+      </div>
+    }
+    @if (appSettings.traceOutput) {
+      <div>
         <pre>{{puzzle | json}}</pre>
-    </div>
-
-</div>
+      </div>
+    }
+  </div>
+}

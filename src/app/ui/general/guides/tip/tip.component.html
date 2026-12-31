@@ -1,9 +1,12 @@
-<ngb-alert *ngIf="status.show" type="info" (close)="onClose()">
+@if (status.show) {
+  <ngb-alert type="info" (close)="onClose()">
     <div>
-        <ng-content></ng-content>
+      <ng-content></ng-content>
     </div>
-
-    <div class="mt-3" *ngIf="suppressable">
+    @if (suppressable) {
+      <div class="mt-3">
         <label>Don't show this again <input type="checkbox" (change)="onDontShowAgain($event)"></label>
-    </div>
-</ngb-alert>
+      </div>
+    }
+  </ngb-alert>
+}

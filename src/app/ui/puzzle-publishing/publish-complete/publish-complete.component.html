@@ -4,11 +4,13 @@
 </p>
 
 <p>Further changes may be made using the Wordpress Admin tools at
-    <a href="https://www.fifteensquared.net" target="fifteensquared">https://www.fifteensquared.net/</a>
+  <a href="https://www.fifteensquared.net" target="fifteensquared">https://www.fifteensquared.net/</a>
 </p>
 
-<div class="row" *ngIf="puzzle">
+@if (puzzle) {
+  <div class="row">
     <div class="col">
-        <button type="button" class="btn btn-primary" (click)="onContinue()">OK</button>
+      <button type="button" class="btn btn-primary" (click)="onContinue()">OK</button>
     </div>
-</div>
+  </div>
+}

@@ -1,11 +1,16 @@
 <h3>Open puzzle</h3>
-<div *ngIf="credentials">
-    <div *ngIf="credentials.authenticated">
+@if (credentials) {
+  <div>
+    @if (credentials.authenticated) {
+      <div>
         <p>Opening puzzle...</p>
-    </div>
-
-    <div *ngIf="!credentials.authenticated">
+      </div>
+    }
+    @if (!credentials.authenticated) {
+      <div>
         <p>Enter your fifteensquared username and password</p>
         <app-login-control (close)="onLoginClose($event)"></app-login-control>
-    </div>
-</div>
+      </div>
+    }
+  </div>
+}

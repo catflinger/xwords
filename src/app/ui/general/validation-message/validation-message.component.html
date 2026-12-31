@@ -1,4 +1,6 @@
-<ng-container *ngIf="control.hasError('required') && (control.dirty || control.touched)" class="alert-danger">
+@if (control.hasError('required') && (control.dirty || control.touched)) {
+  <ng-container class="alert-danger">
     <span>&nbsp;</span>
     <span class="alert-danger font-italic">required</span>
-</ng-container>
+  </ng-container>
+}

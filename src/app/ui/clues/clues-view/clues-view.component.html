@@ -1,10 +1,14 @@
-<div *ngIf="clues && clues.length">
+@if (clues && clues.length) {
+  <div>
     <table>
-        <tbody>
-            <tr *ngFor="let clue of clues">
-                <td class="caption">{{clue.caption}}</td>
-                <td>{{clue.text}}</td>
-            </tr>
-        </tbody>
+      <tbody>
+        @for (clue of clues; track clue) {
+          <tr>
+            <td class="caption">{{clue.caption}}</td>
+            <td>{{clue.text}}</td>
+          </tr>
+        }
+      </tbody>
     </table>
-</div>
+  </div>
+}

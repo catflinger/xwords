@@ -1,15 +1,21 @@
-<div class="mt-5" *ngIf="puzzle">
+@if (puzzle) {
+  <div class="mt-5">
     <div class="mt-5">
-        <button type="button" class="btn btn-primary me-3" (click)="onRemoveAllLines()">Delete all</button>
-        <button type="button" class="btn btn-primary" (click)="onAddLine()">Add line</button>
+      <button type="button" class="btn btn-primary me-3" (click)="onRemoveAllLines()">Delete all</button>
+      <button type="button" class="btn btn-primary" (click)="onAddLine()">Add line</button>
     </div>
     <p class="mt-5">Grid lines :</p>
-    <div class="mt-5" *ngFor="let line of puzzle?.grid?.decoration?.lines" class="border" [ngClass]="{ 'bg-warning' : line.selected }">
+    @for (line of puzzle?.grid?.decoration?.lines; track line) {
+      <div class="mt-5" class="border" [ngClass]="{ 'bg-warning' : line.selected }">
         <button class="btn btn-primary me-2" (click)="onSelectLine(line)">Select me</button>
         <button class="btn btn-primary" (click)="onDeleteLine(line)">Delete me</button>
-        <span *ngFor="let cellId of line.cellIds"> {{cellId}} </span>
-    </div>
+        @for (cellId of line.cellIds; track cellId) {
+          <span> {{cellId}} </span>
+        }
+      </div>
+    }
     <div class="mt-5">
-        <button type="button" class="btn btn-primary" (click)="onClearLineSelection()">Clear selection</button>
+      <button type="button" class="btn btn-primary" (click)="onClearLineSelection()">Clear selection</button>
     </div>
-</div>
+  </div>
+}

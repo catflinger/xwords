@@ -1,7 +1,11 @@
-<p *ngIf="appStatus.late">
+@if (appStatus.late) {
+  <p>
     <ngb-alert type="info">Working...</ngb-alert>
-</p>
-<p *ngFor="let alert of appStatus.alerts">
+  </p>
+}
+@for (alert of appStatus.alerts; track alert) {
+  <p>
     <ngb-alert [type]="alert.type" (close)="onClose()">{{ alert.message }}</ngb-alert>
-</p>
+  </p>
+}
 

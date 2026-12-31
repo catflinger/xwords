@@ -1,29 +1,37 @@
 <div class="row">
-    <div class="col">
-        <h3>Clues Editor</h3><strong *ngIf="puzzle">{{puzzle.info.title}}</strong>
-    </div>
+  <div class="col">
+    <h3>Clues Editor</h3>@if (puzzle) {
+    <strong>{{puzzle.info.title}}</strong>
+  }
+</div>
 </div>
 
 
-<div class="row mt-5 bg-light" *ngIf="puzzle">
-    <div class="col" *ngIf="puzzle.grid">
+@if (puzzle) {
+  <div class="row mt-5 bg-light">
+    @if (puzzle.grid) {
+      <div class="col">
         <app-grid [options]="{ hideShading: true }" (cellClick)="onCellClick($event)"></app-grid>
-    </div>
-</div>
+      </div>
+    }
+  </div>
+}
 
 <div class="row">
-    <div class="col">
-        <app-clue-edit-list group="across"></app-clue-edit-list>
-    </div>
-    <div class="col">
-        <app-clue-edit-list group="down"></app-clue-edit-list>
-    </div>
+  <div class="col">
+    <app-clue-edit-list group="across"></app-clue-edit-list>
+  </div>
+  <div class="col">
+    <app-clue-edit-list group="down"></app-clue-edit-list>
+  </div>
 </div>
 
-<div class="row mt-5" *ngIf="puzzle">
+@if (puzzle) {
+  <div class="row mt-5">
     <div class="col">
-        <button type="button" class="btn btn-primary me-3" (click)="onAddClue('across')">Add across clue</button>
-        <button type="button" class="btn btn-primary me-3" (click)="onAddClue('down')">Add down clue</button>
-        <button type="button" class="btn btn-primary me-3" (click)="onContinue()">Close</button>
+      <button type="button" class="btn btn-primary me-3" (click)="onAddClue('across')">Add across clue</button>
+      <button type="button" class="btn btn-primary me-3" (click)="onAddClue('down')">Add down clue</button>
+      <button type="button" class="btn btn-primary me-3" (click)="onContinue()">Close</button>
     </div>
-</div>
+  </div>
+}
